@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', 'DM Sans', 'Manrope', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    color: #10243B;
+    background-color: #06172D;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #10243B;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, a {
+    touch-action: manipulation;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #06172D;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #27476e;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #FFC629;
+  }
+}
+
+@layer utilities {
+  .font-editorial {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+  .font-display {
+    font-family: 'Manrope', 'DM Sans', 'Plus Jakarta Sans', sans-serif;
+  }
+  .font-dm {
+    font-family: 'DM Sans', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  /* Moving gradient text accent */
+  .kinetic-gradient-text {
+    background: linear-gradient(90deg, #FFC629, #FFF3C4, #FFC629, #FFE07D);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-pan 6s ease-in-out infinite;
+  }
+
+  /* Animated underline microinteraction */
+  .animated-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .animated-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background-color: #FFC629;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .animated-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@keyframes gradient-pan {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .kinetic-gradient-text {
+    animation: none;
+  }
+}
+
+/* Performance Budget: skip offscreen layout/paint until scrolled near */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 650px;
+}

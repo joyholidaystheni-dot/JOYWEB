@@ -133,6 +133,15 @@ export function ContactSection() {
                   <span>Directions on Maps</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
+                <a
+                  href={BRAND.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#EAF4FF] hover:bg-[#06172D] text-[#06172D] hover:text-[#FFC629] text-xs font-bold transition-colors"
+                >
+                  <span>Instagram ({BRAND.instagramHandle})</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
 

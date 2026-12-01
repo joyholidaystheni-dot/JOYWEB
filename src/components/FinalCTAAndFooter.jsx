@@ -159,7 +159,7 @@ export function FinalCTAAndFooter({ onPlanJourney, onNavigate, onNavigatePath })
                 rel="noopener noreferrer"
                 className="px-3 py-1.5 rounded-full bg-white/8 hover:bg-[#FFC629] hover:text-[#06172D] transition-colors"
               >
-                Instagram
+                Instagram ({BRAND.instagramHandle})
               </a>
               <a
                 href={BRAND.social.facebook}

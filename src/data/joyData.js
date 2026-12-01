@@ -18,7 +18,7 @@ export const BRAND = {
   googleBusinessProfileUrl:
     'https://www.google.com/maps/search/?api=1&query=JOY+HOLIDAYS+Cumbum+Theni',
   social: {
-    instagram: 'https://instagram.com/joyholidaystheni',
+    instagram: 'https://www.instagram.com/joyholidaystheni/',
     facebook: 'https://facebook.com/',
     youtube: 'https://youtube.com/',
   },

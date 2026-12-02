@@ -6,7 +6,34 @@ import { TOUR_PACKAGES } from './data/packagesData';
 import { SEO_LANDING_PAGES, TRAVEL_GUIDES } from './data/seoData';
 import { ALL_TOUR_CATEGORIES } from './data/allTourCategories';
 import { applyRouteSeo, initGA4IfConfigured } from './utils/seo';
-import {
+
+// Homepage FAQs for structured data (FAQPage schema on /)
+const HOMEPAGE_FAQS = [
+  {
+    q: 'Where does Joy Holidays operate pickups from?',
+    a: 'Our primary base is Cumbum in Theni District, Tamil Nadu. We regularly coordinate doorstep and group pickups across Cumbum, Theni, Bodinayakanur, Periyakulam, Chinnamanur, Uthamapalayam, Madurai, and Dindigul.',
+  },
+  {
+    q: 'What types of tour packages and bus rentals do you offer?',
+    a: 'We organize Family Tours, College Industrial Visit (IV) Tours, School Excursions, Sabarimala & South India Pilgrimages, Weekend & One-Day Escapes, Group Tours, and Private Tourist Bus / Traditional Coach Charters.',
+  },
+  {
+    q: 'How do pricing and availability work at Joy Holidays Theni?',
+    a: 'Because group sizes, vehicle preferences, stay options, and travel dates vary for every trip, we provide transparent customized quotations rather than generic flat rates. Send your dates and headcount via WhatsApp for a tailored quote.',
+  },
+  {
+    q: 'Can Joy Holidays customize a multi-city itinerary across Tamil Nadu, Kerala, and Karnataka?',
+    a: 'Yes! Whether you want a Munnar–Thekkady–Vagamon circuit, Alleppey houseboats paired with Wayanad, or a Bangalore–Mysore–Coorg–Wonderla tour, our team designs routes around your exact schedule.',
+  },
+  {
+    q: 'How far in advance should school, college IV, or Sabarimala groups book?',
+    a: 'For peak holiday seasons, college IV months, and Sabarimala Mandala/Makaravilakku dates, we recommend reaching out 2 to 4 weeks ahead to lock in your preferred dates and coach.',
+  },
+  {
+    q: 'Is Joy Holidays the best travel agency in Theni?',
+    a: 'Joy Holidays is a trusted travel agency in Theni District, operating from Cumbum. We serve families, schools, colleges, and corporate groups across Theni, Cumbum, Bodinayakanur, Periyakulam, and surrounding areas with curated tour packages and tourist bus services.',
+  },
+];import {
   CustomCursor,
   LoadingCurtain,
   ScrollProgressBar,
@@ -158,11 +185,19 @@ export function App() {
         description: matchedGuide.excerpt,
         path: `/guides/${matchedGuide.slug}`,
         image: matchedGuide.image,
+        imageAlt: `${matchedGuide.title} — Joy Holidays Theni Travel Guide`,
         breadcrumbs: [
           { name: 'Home', path: '/' },
           { name: 'Travel Guides', path: '/guides' },
           { name: matchedGuide.title, path: `/guides/${matchedGuide.slug}` },
         ],
+        article: {
+          publishedTime: '2026-01-01T00:00:00+05:30',
+          modifiedTime: '2026-12-02T00:00:00+05:30',
+          section: matchedGuide.category || 'Travel Guide',
+          keywords: `Joy Holidays, ${matchedGuide.title}, Theni travel, tour packages Theni`,
+          tags: ['Joy Holidays', 'Theni Tourism', 'Travel Guide', matchedGuide.category || 'Travel'],
+        },
       });
     } else if (isGuidesHub) {
       applyRouteSeo({
@@ -176,7 +211,16 @@ export function App() {
         ],
       });
     } else {
-      applyRouteSeo();
+      applyRouteSeo({
+        title: 'JOY Holidays | Best Travel Agency in Theni',
+        description:
+          'Looking for the best travel agency in Theni? Explore family tours, college IV trips, school tours, Sabarimala, domestic and international holiday packages with JOY Holidays.',
+        path: '/',
+        image: '/media/gallery-1.jpg',
+        imageAlt: 'JOY Holidays — Best Travel Agency in Theni, Tamil Nadu',
+        breadcrumbs: [{ name: 'Home', path: '/' }],
+        faqs: HOMEPAGE_FAQS,
+      });
     }
   }, [matchedPackage, matchedCategory, matchedSeoPage, matchedGuide, isGuidesHub]);
 

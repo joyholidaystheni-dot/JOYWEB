@@ -10,6 +10,9 @@ export default defineConfig({
     host: '127.0.0.1'
   },
   build: {
+    // Target modern browsers for smaller bundles
+    target: 'es2020',
+    // Improve chunking for better Core Web Vitals / LCP
     rollupOptions: {
       output: {
         manualChunks: {
@@ -18,6 +21,8 @@ export default defineConfig({
           three: ['three'],
         }
       }
-    }
+    },
+    // Raise chunk warning threshold slightly (3D globe is legitimately large)
+    chunkSizeWarningLimit: 900,
   }
 })

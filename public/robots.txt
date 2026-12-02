@@ -1,4 +1,14 @@
 User-agent: *
 Allow: /
 
+# Block nothing on public site — all pages are publicly indexable
+# If admin or staging routes are added in future, disallow them here:
+# Disallow: /admin/
+# Disallow: /staging/
+# Disallow: /preview/
+
+# Allow critical rendering assets
+Allow: /media/
+Allow: /public/
+
 Sitemap: https://joyholidaystheni.site/sitemap.xml

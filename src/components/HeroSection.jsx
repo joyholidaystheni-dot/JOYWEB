@@ -91,6 +91,14 @@ export function HeroSection({
     const vid = videoRef.current;
     const bgVid = bgVideoRef.current;
     if (!el) return;
+
+    if (bgVid) {
+      bgVid.defaultMuted = true;
+      bgVid.muted = true;
+      bgVid.playsInline = true;
+      bgVid.play().catch(() => {});
+    }
+
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) {
@@ -98,14 +106,17 @@ export function HeroSection({
           if (bgVid && !bgVid.paused) bgVid.pause();
         } else {
           if (vid && isPlaying && vid.paused) vid.play().catch(() => { });
-          if (bgVid && bgVid.paused) bgVid.play().catch(() => { });
+          if (bgVid && bgVid.paused) {
+            bgVid.muted = true;
+            bgVid.play().catch(() => { });
+          }
         }
       },
       { threshold: 0.05 }
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [isPlaying]);
+  }, [isPlaying, bgIndex]);
 
   const togglePlay = () => {
     const vid = videoRef.current;

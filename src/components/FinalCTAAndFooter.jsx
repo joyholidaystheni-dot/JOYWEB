@@ -59,15 +59,32 @@ export function FinalCTAAndFooter({ onPlanJourney, onNavigate, onNavigatePath })
     const el = ctaRef.current;
     const vid = videoRef.current;
     if (!el || !vid) return;
+
+    vid.defaultMuted = true;
+    vid.muted = true;
+    vid.playsInline = true;
+
+    const tryPlay = () => {
+      if (!vid.paused) return;
+      vid.muted = true;
+      vid.play().catch(() => {});
+    };
+
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) vid.play().catch(() => {});
-        else vid.pause();
+        if (entry.isIntersecting) tryPlay();
+        else if (!vid.paused) vid.pause();
       },
       { threshold: 0.05 }
     );
     io.observe(el);
-    return () => io.disconnect();
+    vid.addEventListener('canplay', tryPlay);
+    tryPlay();
+
+    return () => {
+      io.disconnect();
+      vid.removeEventListener('canplay', tryPlay);
+    };
   }, []);
 
   return (
@@ -83,8 +100,9 @@ export function FinalCTAAndFooter({ onPlanJourney, onNavigate, onNavigatePath })
             loop
             muted
             playsInline
+            preload="auto"
             poster="/media/gallery-4.jpg"
-            className="w-full h-full object-cover opacity-50"
+            className="w-full h-full object-cover opacity-55"
           >
             <source src="/media/6082271872706160624.mp4" type="video/mp4" />
           </video>

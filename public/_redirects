@@ -1,4 +1,0 @@
-# SPA fallback — Cloudflare Pages serves index.html for all unmatched routes
-# This ensures deep links (/packages/*, /tours/*, /guides/*) work on direct access
-
-/*    /index.html   200

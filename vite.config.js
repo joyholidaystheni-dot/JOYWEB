@@ -10,19 +10,16 @@ export default defineConfig({
     host: '127.0.0.1'
   },
   build: {
-    // Target modern browsers for smaller bundles
     target: 'es2020',
-    // Improve chunking for better Core Web Vitals / LCP
+    chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom'],
-          motion: ['gsap', 'framer-motion'],
-          three: ['three'],
+        manualChunks(id) {
+          if (id.includes('node_modules/three')) return 'three';
+          if (id.includes('node_modules/gsap') || id.includes('node_modules/framer-motion')) return 'motion';
+          if (id.includes('node_modules/react-dom') || id.includes('node_modules/react/')) return 'vendor';
         }
       }
-    },
-    // Raise chunk warning threshold slightly (3D globe is legitimately large)
-    chunkSizeWarningLimit: 900,
+    }
   }
 })

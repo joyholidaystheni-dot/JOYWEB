@@ -316,6 +316,38 @@ export const DESTINATIONS = [
     lat: 15.2993,
     lng: 74.124,
   },
+  {
+    id: 'varkala',
+    name: 'Varkala',
+    region: 'Thiruvananthapuram, Kerala',
+    tag: 'Red Cliffs & Arabian Coast',
+    elevation: 'Coastal Cliffs',
+    driveFromCumbum: '5.5 hrs via Tenkasi–Kollam',
+    duration: '2–3 Days',
+    size: 'standard',
+    highlights: ['Varkala North Cliff', 'Papanasam Beach Sunset', 'Janardhana Swamy Temple'],
+    description:
+      'Dramatic red laterite cliffs overlooking turquoise Arabian Sea waves, palm-lined shores, and serene coastal retreats.',
+    image: '/media/varkala-trip.jpg',
+    lat: 8.7379,
+    lng: 76.7163,
+  },
+  {
+    id: 'kochi',
+    name: 'Kochi',
+    region: 'Ernakulam, Kerala',
+    tag: 'Queen of the Arabian Sea',
+    elevation: 'Harbour Metropolis',
+    driveFromCumbum: '4.5 hrs via Kumily–Kottayam',
+    duration: '1–2 Days',
+    size: 'tall',
+    highlights: ['Fort Kochi & Chinese Nets', 'Marine Drive Waterfront', 'Heritage Harbour Cruises'],
+    description:
+      'Historic spice-harbour architecture, scenic coastal promenades, backwater ferries, and vibrant waterfront skylines.',
+    image: '/media/kochi-trip.jpg',
+    lat: 9.9312,
+    lng: 76.2673,
+  },
 ];
 
 // Alternating split-screen Editorial Services (Section 07)

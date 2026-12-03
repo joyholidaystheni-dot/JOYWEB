@@ -1,68 +1,567 @@
-// Dedicated SEO Landing Pages (Local + Regional + Packages) & Local Travel Guides
-// Domain: https://joyholidaystheni.site/ — Zero duplicated location copy or fabricated metrics.
+// Dedicated SEO Landing Pages (Core Services + Local + Regional) & Local Travel Guides
+// Domain: https://joyholidaystheni.online/ — Truthful business info, zero duplicated copy or fabricated metrics.
 
-export const SITE_ORIGIN = 'https://joyholidaystheni.site';
+export const SITE_ORIGIN = 'https://joyholidaystheni.online';
+
+export const CORE_SEO_PAGES = [
+  {
+    slug: 'about',
+    path: '/about',
+    title: 'About JOY Holidays Theni | Trusted Travel Agency & Tour Operators',
+    metaDescription:
+      'Learn about JOY Holidays in Theni, Tamil Nadu—offering tourist bus rentals, family tours, college IV trips, school tours, corporate travel, party buses, and adventure trips.',
+    h1: 'About JOY Holidays – Travel Agency in Theni, Tamil Nadu',
+    locationBadge: 'JOY Holidays • Theni District, Tamil Nadu',
+    heroImage: '/founder-suit.jpg',
+    heroImageAlt: 'John Clinton, Founder of JOY Holidays travel agency in Theni, Tamil Nadu',
+    intro:
+      'Founded with the promise "Every Journey Begins With Joy.", JOY Holidays is a dedicated travel agency and tour operator based in Theni District, Tamil Nadu. Under the leadership of John Clinton, we coordinate clean tourist coaches, experienced ghat drivers, and custom holiday packages across South India, North India, and international destinations.',
+    sections: [
+      {
+        heading: 'Our Approach to Travel Services in Theni',
+        subheading: 'Safety, Punctuality & Honest Quotations',
+        body: 'Every trip from Theni and nearby towns such as Cumbum, Bodinayakanur, Periyakulam, and Andipatti starts with transparent route timing, vehicle inspection, and tailored itinerary support rather than rushed one-size-fits-all templates.',
+      },
+      {
+        heading: 'Who We Serve Across Theni & Cumbum Corridor',
+        subheading: 'Families, Schools, Colleges & Corporate Groups',
+        body: 'Whether organizing multi-generation family vacations, teacher-supervised school excursions, college Industrial Visit (IV) tours, Sabarimala yatras, party bus outings, or corporate team retreats, JOY Holidays pairs the right vehicle with dependable coordination.',
+      },
+    ],
+    highlights: [
+      'Primary base in Theni District with direct service coverage across Cumbum and surrounding towns',
+      'Experienced drivers trained on Kodaikanal, Munnar, Vagamon, Megamalai, and Sabarimala ghat roads',
+      'Customized quotations based on group size, vehicle type, stay choice, and travel dates',
+      'Direct WhatsApp trip support (+91 85260 61799) from route planning until safe return',
+    ],
+    localAreas: ['Theni', 'Cumbum', 'Bodinayakanur', 'Periyakulam', 'Andipatti', 'Uthamapalayam', 'Chinnamanur'],
+    internalLinks: [
+      { label: 'Tourist Bus Rentals in Theni', path: '/bus-rentals' },
+      { label: 'Domestic & International Packages', path: '/tour-packages' },
+      { label: 'Travel Services in Cumbum', path: '/travel-agency-cumbum' },
+      { label: 'Contact JOY Holidays Theni', path: '/contact' },
+    ],
+    faqs: [
+      {
+        q: 'Where is JOY Holidays based?',
+        a: 'JOY Holidays primarily serves travellers in Theni, Tamil Nadu, with direct tour departures and pickup coordination across Cumbum, Bodinayakanur, Periyakulam, Andipatti, Uthamapalayam, and Chinnamanur.',
+      },
+      {
+        q: 'What does JOY Holidays specialize in?',
+        a: 'We specialize in tourist bus rentals, family and group tours, college IV tours, school educational excursions, corporate outings, party buses, jeep safari adventure trips, and domestic & international holiday packages.',
+      },
+    ],
+  },
+  {
+    slug: 'bus-rentals',
+    path: '/bus-rentals',
+    title: 'Tourist Bus Rental in Theni & Cumbum | Bus Booking | JOY Holidays',
+    metaDescription:
+      'Book clean tourist buses in Theni and Cumbum with JOY Holidays. Private coach charters for family tours, college IV trips, weddings, school excursions, and Sabarimala yatras.',
+    h1: 'Tourist Bus Rental & Bus Booking in Theni',
+    locationBadge: 'Private Coach Charters • Theni & Cumbum',
+    heroImage: '/media/joy-holidays-theni-tourist-bus.jpg',
+    heroImageAlt: 'JOY Holidays Theni tourist bus ready for group holiday and charter travel',
+    intro:
+      'Looking for reliable tourist bus rental in Theni or bus booking from Cumbum? JOY Holidays arranges clean, comfortable tourist coaches and minibuses matched to your exact passenger count, luggage volume, and South Indian hill or highway route.',
+    sections: [
+      {
+        heading: 'Coach Options & Seating Capacities',
+        subheading: 'Matched to Small Families, Campus Batches & Large Groups',
+        body: 'From compact group coaches to spacious multi-seater tourist buses with pushback seats and onboard audio-visual systems, our vehicles are assigned based on headcount and terrain—including steep ghat sections to Kodaikanal, Munnar, Megamalai, and Sabarimala.',
+      },
+      {
+        heading: 'Transparent Bus Booking in Theni & Cumbum',
+        subheading: 'Clear Charter Terms & Local Pickup Coordination',
+        body: 'Share your pickup point in Theni, Cumbum, Bodi, Periyakulam, or Chinnamanur along with travel dates and route stops. We share clear charter quotes detailing coach category, permit considerations, and itinerary schedules.',
+      },
+    ],
+    highlights: [
+      'AC & Non-AC luxury tourist coaches and traditional group buses',
+      'Clean interiors, pushback seating, luggage storage, and music systems',
+      'Experienced hill-route drivers for Tamil Nadu, Kerala, and Karnataka circuits',
+      'Flexible doorstep pickup across Theni, Cumbum, Periyakulam, and Bodinayakanur',
+    ],
+    localAreas: ['Theni', 'Cumbum', 'Bodinayakanur', 'Periyakulam', 'Andipatti', 'Chinnamanur', 'Madurai'],
+    internalLinks: [
+      { label: 'Party Bus & DJ Bus Rentals', path: '/party-bus' },
+      { label: 'College IV Tours in Theni', path: '/college-iv-tours' },
+      { label: 'School Tour Operators in Theni', path: '/school-tours' },
+      { label: 'Family & Group Tour Packages', path: '/family-group-tours' },
+    ],
+    faqs: [
+      {
+        q: 'Does JOY Holidays offer tourist bus rentals from both Theni and Cumbum?',
+        a: 'Yes. You can book tourist buses for departures from Theni as well as doorstep pickups in Cumbum, Uthamapalayam, Chinnamanur, Bodinayakanur, and Periyakulam.',
+      },
+      {
+        q: 'What seating capacities can I enquire for?',
+        a: 'You can enquire for compact minibuses, mid-size group buses, or full-size tourist coaches depending on your headcount. Share passenger count on WhatsApp for vehicle options.',
+      },
+    ],
+  },
+  {
+    slug: 'tour-packages',
+    path: '/tour-packages',
+    title: 'Tour Packages from Theni & Cumbum | Domestic & International | JOY Holidays',
+    metaDescription:
+      'Explore customized domestic and international tour packages from Theni and Cumbum—Kerala, Kodaikanal, Ooty, Goa, Mysore, Manali, Kashmir, Dubai, Singapore, Bali & Maldives.',
+    h1: 'Domestic & International Tour Packages from Theni',
+    locationBadge: 'Curated Holidays • South India to Worldwide',
+    heroImage: '/media/joy-holidays-family-tour.jpg',
+    heroImageAlt: 'JOY Holidays curated domestic and international tour packages departing Theni',
+    intro:
+      'JOY Holidays plans customizable tour packages departing Theni and Cumbum for families, couples, student crews, and corporate teams. Choose quick weekend hill getaways across Kerala and Tamil Nadu, classic North India holidays, or guided international trips.',
+    sections: [
+      {
+        heading: 'South India & Domestic Holiday Circuits',
+        subheading: 'Kerala, Tamil Nadu, Karnataka, Goa, Manali & Kashmir',
+        body: 'Explore Munnar tea valleys, Alleppey houseboats, Vagamon pine hills, Thekkady spice gardens, Kodaikanal, Ooty, Coorg, Mysore, Goa, Manali, Kashmir, and Rajasthan with itineraries paced around your preferred departure dates.',
+      },
+      {
+        heading: 'International Holiday Packages from Theni',
+        subheading: 'Dubai, Singapore, Malaysia, Thailand, Bali, Maldives & Sri Lanka',
+        body: 'Travel beyond India with assistance on sightseeing plans, transfers, and curated stays for Dubai, Singapore, Malaysia, Thailand, Bali, Maldives, and Sri Lanka holidays.',
+      },
+    ],
+    highlights: [
+      'Tailored Kerala tours (Munnar, Thekkady, Alleppey, Vagamon, Wayanad, Varkala, Kochi)',
+      'Tamil Nadu & Karnataka hill/heritage circuits (Kodaikanal, Ooty, Megamalai, Rameswaram, Coorg, Mysore)',
+      'North India & international holiday coordination on enquiry',
+      'Flexible coach + hotel + sightseeing combinations for private or group bookings',
+    ],
+    localAreas: ['Theni', 'Cumbum', 'Bodinayakanur', 'Periyakulam', 'Madurai', 'Dindigul'],
+    internalLinks: [
+      { label: 'Family & Group Tours from Theni', path: '/family-group-tours' },
+      { label: 'College IV Tours in Theni', path: '/college-iv-tours' },
+      { label: 'Jeep Safari & Adventure Trips', path: '/jeep-safari' },
+      { label: 'Contact Our Tour Desk', path: '/contact' },
+    ],
+    faqs: [
+      {
+        q: 'Can tour packages be customized for custom dates and group sizes?',
+        a: 'Yes. Every itinerary can be adjusted for duration, stay preferences, pickup point in Theni or Cumbum, and sightseeing priority.',
+      },
+      {
+        q: 'Which international destinations can I enquire about with JOY Holidays?',
+        a: 'We assist with Dubai, Singapore, Malaysia, Thailand, Bali, Maldives, and Sri Lanka tour packages.',
+      },
+    ],
+  },
+  {
+    slug: 'college-iv-tours',
+    path: '/college-iv-tours',
+    title: 'College IV Tours in Theni & Cumbum | Industrial Visits | JOY Holidays',
+    metaDescription:
+      'Plan energetic College IV and Industrial Visit tours from Theni & Cumbum to Bangalore, Mysore, Coorg, Kochi, Wonderla & Goa with JOY Holidays luxury coaches.',
+    h1: 'College IV Tours & Industrial Visit Packages in Theni',
+    locationBadge: 'Campus Tours & IV • Theni & Cumbum',
+    heroImage: '/media/joy-holidays-college-iv-tour.jpg',
+    heroImageAlt: 'JOY Holidays college IV tour and industrial visit group trip departing Theni',
+    intro:
+      'Built for department coordinators, student representatives, and faculty leads across Theni District, JOY Holidays organizes safe, punctual, and high-energy College Industrial Visit (IV) tours covering tech hubs, manufacturing visits, theme parks, and hill stations.',
+    sections: [
+      {
+        heading: 'Popular College IV Circuits from Theni District',
+        subheading: 'Bangalore–Mysore–Wonderla, Kochi–Vagamon & Goa',
+        body: 'Top campus itineraries include 3-to-5 day Bangalore and Mysore IV circuits paired with Wonderla or Coorg, quick 2-day Kochi–Athirappilly–Vagamon escapes, and multi-day coastal Goa department tours.',
+      },
+      {
+        heading: 'Student Safety & Coordinator Support',
+        subheading: 'Punctual Overnight Coaches & Vetted Group Stays',
+        body: 'We coordinate single-point WhatsApp planning with faculty and student leads, arrange verified coach drivers for overnight highway segments, and schedule clean group meal halts and room allocations.',
+      },
+    ],
+    highlights: [
+      'Dedicated College IV buses with audio entertainment & lighting vibes',
+      'Direct campus pickups in Theni, Cumbum, Periyakulam, Bodi, and Madurai',
+      'Custom itinerary support for technical visits, sightseeing & Wonderla halts',
+      'Faculty-friendly coordination from departure to campus return',
+    ],
+    localAreas: ['Theni', 'Cumbum', 'Periyakulam', 'Bodinayakanur', 'Uthamapalayam', 'Madurai'],
+    internalLinks: [
+      { label: 'Party Bus & DJ Bus Charter', path: '/party-bus' },
+      { label: 'Tourist Bus Rental in Theni', path: '/bus-rentals' },
+      { label: 'School Educational Tours', path: '/school-tours' },
+      { label: 'Corporate & Team Outings', path: '/corporate-tours' },
+    ],
+    faqs: [
+      {
+        q: 'Which destinations are most popular for college IV tours from Theni?',
+        a: 'Bangalore, Mysore, Coorg, Wonderla (Kochi/Bangalore), Vagamon, Munnar, and Goa are top college IV circuits.',
+      },
+      {
+        q: 'Does JOY Holidays coordinate both transport and group stays for IV batches?',
+        a: 'Yes, we can arrange private tourist coach transport alone or complete IV packages covering transport, group accommodation, and sightseeing.',
+      },
+    ],
+  },
+  {
+    slug: 'school-tours',
+    path: '/school-tours',
+    title: 'School Tour Operators in Theni | Educational Excursions | JOY Holidays',
+    metaDescription:
+      'Safe, punctual school educational tours and one-day picnics from Theni & Cumbum. JOY Holidays coordinates vetted coaches, faculty schedules & scenic trips.',
+    h1: 'School Tour Operators in Theni – Educational Excursions',
+    locationBadge: 'Student Safety First • Theni & Cumbum',
+    heroImage: '/media/joy-holidays-school-tour.jpg',
+    heroImageAlt: 'JOY Holidays safe school educational tour bus trip from Theni District',
+    intro:
+      'Schools across Theni, Cumbum, Periyakulam, and Bodinayakanur trust JOY Holidays for disciplined, safety-focused educational excursions, science-centre visits, heritage circuits, and one-day student picnics.',
+    sections: [
+      {
+        heading: 'Safety & Supervision Standards for School Trips',
+        subheading: 'Trusted Drivers, Rest-Stop Planning & On-Time Return',
+        body: 'Every school tour follows principal- and teacher-approved timetables with unhurried driving speeds, ghat-experienced drivers, hygienic meal stopovers, and clear emergency contact coordination.',
+      },
+      {
+        heading: 'Popular Educational Circuits Near Theni',
+        subheading: 'Kodaikanal, Thekkady, Madurai, Wonderla & Rameshwaram',
+        body: 'We organize one-day and multi-day student trips to Vaigai Dam, Suruli Falls, Madurai heritage monuments, Thekkady wildlife trails, Kodaikanal botanical gardens, and Wonderla Kochi.',
+      },
+    ],
+    highlights: [
+      'Disciplined, punctual school campus pickup and drop',
+      'Clean, mechanically inspected tourist buses and experienced drivers',
+      'Teacher-approved sightseeing pacing and scheduled refreshment breaks',
+      'Tailored itineraries for primary, high school, and higher-secondary batches',
+    ],
+    localAreas: ['Theni', 'Cumbum', 'Periyakulam', 'Bodinayakanur', 'Andipatti', 'Chinnamanur'],
+    internalLinks: [
+      { label: 'Tourist Bus Rental in Theni', path: '/bus-rentals' },
+      { label: 'College IV Tours in Theni', path: '/college-iv-tours' },
+      { label: 'Family & Group Tours', path: '/family-group-tours' },
+      { label: 'Travel Agency Serving Cumbum', path: '/travel-agency-cumbum' },
+    ],
+    faqs: [
+      {
+        q: 'What destinations work best for one-day school trips from Theni District?',
+        a: 'Kodaikanal, Thekkady, Megamalai foothills, Suruli Falls, Vaigai Dam, and Madurai heritage sites are ideal for one-day school excursions.',
+      },
+      {
+        q: 'Can school administrators inspect vehicle details before the trip?',
+        a: 'Yes. We share complete bus, driver, and route details in advance with school coordinators.',
+      },
+    ],
+  },
+  {
+    slug: 'family-group-tours',
+    path: '/family-group-tours',
+    title: 'Family & Group Tour Packages from Theni & Cumbum | JOY Holidays',
+    metaDescription:
+      'Book customized family holidays, honeymoon trips, senior-friendly yatras, and friends group tours from Theni & Cumbum with JOY Holidays.',
+    h1: 'Family & Group Tour Packages from Theni',
+    locationBadge: 'Comfort-First Holidays • Theni & Cumbum',
+    heroImage: '/media/joy-holidays-family-tour.jpg',
+    heroImageAlt: 'JOY Holidays family and group tour package travelling from Theni to hill stations',
+    intro:
+      'Travel together without stress. JOY Holidays crafts relaxed family tour packages, wedding guest transportation, reunion getaways, and friends group tours departing Theni and Cumbum with elder- and kid-friendly scheduling.',
+    sections: [
+      {
+        heading: 'Elder- & Kid-Friendly Pacing',
+        subheading: 'Unhurried Sightseeing & Accessible Viewpoints',
+        body: 'Instead of packing exhausting back-to-back stops, our family itineraries allow comfortable morning departures, clean family dining halts, serene lake boating, and accessible viewpoints in Kodaikanal, Munnar, Ooty, Wayanad, and Alleppey.',
+      },
+      {
+        heading: 'Friends Groups, Family Reunions & Pilgrimage Circuits',
+        subheading: 'Sabarimala, Rameswaram, Vagamon & Goa',
+        body: 'From spiritual family yatras to Rameswaram and Sabarimala to lively group weekend escapes in Vagamon, Coorg, and Goa, we scale vehicles and stays around your family headcount.',
+      },
+    ],
+    highlights: [
+      'Private coaches and cabs sized for nuclear families or 40+ member reunions',
+      'Thoughtful pacing suitable for senior citizens and young children',
+      'Popular Kerala, Tamil Nadu, Karnataka, and pilgrimage circuits',
+      'Direct pickup from homes or wedding halls across Theni District',
+    ],
+    localAreas: ['Theni', 'Cumbum', 'Bodinayakanur', 'Periyakulam', 'Uthamapalayam', 'Chinnamanur'],
+    internalLinks: [
+      { label: 'Explore All Tour Packages', path: '/tour-packages' },
+      { label: 'Jeep Safari & Adventure Trips', path: '/jeep-safari' },
+      { label: 'Tourist Bus Rental Theni', path: '/bus-rentals' },
+      { label: 'Contact JOY Holidays', path: '/contact' },
+    ],
+    faqs: [
+      {
+        q: 'Are family tours customizable for senior citizens?',
+        a: 'Yes. We adjust travel hours, select accessible viewpoints, and arrange ground-floor friendly stay suggestions when requested.',
+      },
+      {
+        q: 'Can we book a single family coach for a wedding or reunion trip?',
+        a: 'Yes. Private coach bookings for family functions and post-wedding group tours are available across Theni and Cumbum.',
+      },
+    ],
+  },
+  {
+    slug: 'corporate-tours',
+    path: '/corporate-tours',
+    title: 'Corporate Tours & Team Outings from Theni | JOY Holidays',
+    metaDescription:
+      'Organize seamless corporate offsites, business group retreats, and weekend team outings from Theni & Madurai to Munnar, Vagamon, Coorg & Kochi with JOY Holidays.',
+    h1: 'Corporate Tours & Team Outings from Theni',
+    locationBadge: 'Executive Retreats & Team Travel • Theni',
+    heroImage: '/media/joy-holidays-corporate-tour.jpg',
+    heroImageAlt: 'JOY Holidays corporate team outing and group tour coach from Theni',
+    intro:
+      'Reward teams and streamline company retreats with JOY Holidays. We organize single-day offsites and multi-day corporate tours from Theni and Madurai corridors to calm hill stations, backwater resorts, and adventure camps.',
+    sections: [
+      {
+        heading: 'Stress-Free Group Logistics for Companies',
+        subheading: 'Coordinated Transfers, Resorts & Activity Scheduling',
+        body: 'From comfortable executive coaches and punctual airport/station pickups in Madurai or Kochi to curated resort stays in Munnar, Thekkady, Vagamon, Kodaikanal, and Coorg, one dedicated coordinator handles your end-to-end team movement.',
+      },
+      {
+        heading: 'Team Bonding & Adventure Add-Ons',
+        subheading: 'Campfire Evenings, Jeep Trails & Spice Tours',
+        body: 'Combine relaxed resort downtime with guided jeep safaris, plantation walks, or group sightseeing tailored to your team culture and offsite goals.',
+      },
+    ],
+    highlights: [
+      'Punctual executive coach transfers from Theni, Cumbum & Madurai',
+      'Tailored 1-day, 2-day, and 3-day hill or backwater offsite circuits',
+      'Combined stay, local transport, and activity scheduling options',
+      'Transparent corporate quotation workflow on request',
+    ],
+    localAreas: ['Theni', 'Madurai', 'Dindigul', 'Cumbum', 'Periyakulam', 'Andipatti'],
+    internalLinks: [
+      { label: 'Tourist Bus Rental in Theni', path: '/bus-rentals' },
+      { label: 'Jeep Safari & Adventure Trips', path: '/jeep-safari' },
+      { label: 'Party Bus Charters', path: '/party-bus' },
+      { label: 'Request Corporate Quote', path: '/contact' },
+    ],
+    faqs: [
+      {
+        q: 'Which destinations are ideal for 2-day corporate team outings from Theni?',
+        a: 'Munnar, Thekkady, Vagamon, Kodaikanal, and Megamalai offer quick 1.5 to 3.5-hour drives for seamless weekend team retreats.',
+      },
+      {
+        q: 'Can JOY Holidays arrange airport pickup in Madurai or Kochi for visiting teams?',
+        a: 'Yes, we provide scheduled group pickups from Madurai and Kochi airports/railway stations directly into Western Ghats resorts.',
+      },
+    ],
+  },
+  {
+    slug: 'party-bus',
+    path: '/party-bus',
+    title: 'Party Bus & DJ Bus Rental in Theni & Cumbum | JOY Holidays',
+    metaDescription:
+      'Book illuminated party buses and DJ-equipped tourist coaches in Theni & Cumbum for college farewells, friends tours, and celebrations with JOY Holidays.',
+    h1: 'Party Bus & DJ Bus Rental in Theni',
+    locationBadge: 'Celebration Coaches • Theni & Cumbum',
+    heroImage: '/media/joy-holidays-party-bus.jpg',
+    heroImageAlt: 'JOY Holidays illuminated party bus and DJ tourist coach in Theni, Tamil Nadu',
+    intro:
+      'Turn the highway journey into the highlight of your celebration. JOY Holidays offers illuminated party bus and DJ-equipped coach rentals departing Theni and Cumbum for college farewell trips, youth group tours, bachelor/friends getaways, and celebratory outings.',
+    sections: [
+      {
+        heading: 'Onboard Lighting, Sound & Group Atmosphere',
+        subheading: 'Built for Friends Tours, Campus Farewells & Celebrations',
+        body: 'Our celebration-ready tourist coaches pair vibrant interior/exterior LED lighting and clear high-output sound setups with clean pushback seating so your group travels together in festive comfort.',
+      },
+      {
+        heading: 'Responsible Highway & Ghat Travel',
+        subheading: 'Safety-Guided Celebrations with Experienced Crew',
+        body: 'We balance upbeat music and highway memories with disciplined route timing, experienced drivers, and compliance with local sound and ghat-road safety guidelines.',
+      },
+    ],
+    highlights: [
+      'LED mood lighting and energetic onboard music setup',
+      'Ideal for college IV nights, friends trips, and celebration charters',
+      'Clean cabins and spacious seating for medium and large groups',
+      'Departures arranged from Theni, Cumbum, Bodi, and Periyakulam',
+    ],
+    localAreas: ['Theni', 'Cumbum', 'Bodinayakanur', 'Periyakulam', 'Chinnamanur', 'Madurai'],
+    internalLinks: [
+      { label: 'Explore Tourist Bus Rentals', path: '/bus-rentals' },
+      { label: 'College IV Tours in Theni', path: '/college-iv-tours' },
+      { label: 'Family & Group Tours', path: '/family-group-tours' },
+      { label: 'Book Your Party Bus Date', path: '/contact' },
+    ],
+    faqs: [
+      {
+        q: 'What events are party buses in Theni booked for?',
+        a: 'Party and DJ coaches are popular for college IV trips, department farewells, friends weekend tours, and special celebration outings.',
+      },
+      {
+        q: 'How do I check party bus availability for my travel date?',
+        a: 'Share your departure date, pickup town in Theni or Cumbum, destination, and group count on WhatsApp (+91 85260 61799) to check availability.',
+      },
+    ],
+  },
+  {
+    slug: 'jeep-safari',
+    path: '/jeep-safari',
+    title: 'Jeep Safari & Adventure Trips in Theni | Megamalai & Ghats | JOY Holidays',
+    metaDescription:
+      'Book jeep safari and adventure tours from Theni & Cumbum to Megamalai, Kolukkumalai corridor, Vagamon, and Western Ghats trails with JOY Holidays.',
+    h1: 'Jeep Safari & Adventure Trips in Theni',
+    locationBadge: 'Western Ghats Trails • Adventure Travel',
+    heroImage: '/media/joy-holidays-jeep-safari-adventure.jpg',
+    heroImageAlt: 'JOY Holidays jeep safari and Western Ghats adventure trip near Theni and Megamalai',
+    intro:
+      'Step off the main highway into cloud-wrapped tea ridges, pine forests, and rugged mountain tracks. JOY Holidays coordinates guided jeep safari experiences and adventure trips around Megamalai, the Munnar–Kolukkumalai corridor, Vagamon, and Wayanad for groups departing Theni and Cumbum.',
+    sections: [
+      {
+        heading: 'Western Ghats Off-Road & Viewpoint Trails',
+        subheading: 'Sunrise Peaks, Tea Estates & Waterfall Routes',
+        body: 'Combine comfortable coach transfer from Theni or Cumbum up to hill-base hubs with rugged local 4x4 jeep transfers to reach high-altitude viewpoints, dam overlooks, and misty plantation trails safely.',
+      },
+      {
+        heading: 'Adventure Formats for Friends, Youth & Teams',
+        subheading: 'Custom Half-Day & Multi-Day Adventure Itineraries',
+        body: 'Tailor trips around sunrise ridge drives, guided treks, pine forest walks, and safe outdoor exploration suited to your group fitness level and weather conditions.',
+      },
+    ],
+    highlights: [
+      'Coach + local 4x4 jeep trail coordination for rugged mountain sectors',
+      'Sunrise & sunset viewpoint timings curated around seasonal weather',
+      'Ideal for adventure-loving friends, youth clubs & corporate offsites',
+      'Easy weekend departures from Theni, Chinnamanur, Bodi & Cumbum',
+    ],
+    localAreas: ['Theni', 'Chinnamanur', 'Cumbum', 'Bodinayakanur', 'Megamalai', 'Munnar'],
+    internalLinks: [
+      { label: 'Explore Tour Packages', path: '/tour-packages' },
+      { label: 'Corporate & Team Outings', path: '/corporate-tours' },
+      { label: 'Travel Services in Cumbum', path: '/travel-agency-cumbum' },
+      { label: 'Plan Adventure Trip', path: '/contact' },
+    ],
+    faqs: [
+      {
+        q: 'Which adventure destinations near Theni offer jeep safari experiences?',
+        a: 'Munnar–Kolukkumalai hill trails, Megamalai ridges, Thekkady border circuits, Vagamon meadows, and Wayanad hill viewpoints are top adventure routes.',
+      },
+      {
+        q: 'When is the best season for jeep safari and trekking trips near Theni?',
+        a: 'Post-monsoon and winter months (September to March) and pleasant summer mornings (April to May) offer great visibility and misty views.',
+      },
+    ],
+  },
+  {
+    slug: 'contact',
+    path: '/contact',
+    title: 'Contact JOY Holidays Theni | Tour Booking & Bus Rental Enquiry',
+    metaDescription:
+      'Contact JOY Holidays in Theni, Tamil Nadu for tourist bus booking, tour packages, college IVs, school trips, and party buses. Call or WhatsApp +91 85260 61799.',
+    h1: 'Contact JOY Holidays – Theni Travel & Bus Booking Desk',
+    locationBadge: 'Theni, Tamil Nadu • Open 6 AM – 10 PM',
+    heroImage: '/media/joy-holidays-theni-tourist-bus.jpg',
+    heroImageAlt: 'Contact JOY Holidays in Theni Tamil Nadu for tour packages and bus rentals',
+    intro:
+      'Ready to plan your family holiday, college IV, school excursion, or private bus charter? Connect directly with JOY Holidays by phone, WhatsApp (+91 85260 61799), email (joyholidaystheni@gmail.com), or use our quick Trip Planner below for a custom itinerary quotation.',
+    sections: [
+      {
+        heading: 'Direct Contact Channels',
+        subheading: 'Phone, WhatsApp, Email & Verified Social Profile',
+        body: 'Call or message +91 85260 61799 (Mon–Sun, 6:00 AM to 10:00 PM), email joyholidaystheni@gmail.com, or follow trip updates on Instagram (@joyholidaystheni). Share your destination, passenger count, pickup town (Theni, Cumbum, Bodi, Periyakulam, Andipatti, or nearby), and travel dates for fast confirmation.',
+      },
+    ],
+    highlights: [
+      'Phone & WhatsApp: +91 85260 61799',
+      'Email: joyholidaystheni@gmail.com',
+      'Instagram: @joyholidaystheni (https://www.instagram.com/joyholidaystheni/)',
+      'Service Coverage: Theni, Cumbum, Bodinayakanur, Periyakulam, Andipatti, Uthamapalayam, Chinnamanur & Madurai',
+    ],
+    localAreas: ['Theni', 'Cumbum', 'Bodinayakanur', 'Periyakulam', 'Andipatti', 'Uthamapalayam', 'Chinnamanur'],
+    internalLinks: [
+      { label: 'About JOY Holidays', path: '/about' },
+      { label: 'Tourist Bus Rentals', path: '/bus-rentals' },
+      { label: 'All Tour Packages', path: '/tour-packages' },
+      { label: 'Travel Services in Cumbum', path: '/travel-agency-cumbum' },
+    ],
+    faqs: [
+      {
+        q: 'What details should I share when requesting a quote from JOY Holidays?',
+        a: 'Share your pickup town (such as Theni or Cumbum), destination, travel dates, number of passengers, and whether you need a bus only or complete package with stays.',
+      },
+      {
+        q: 'What are JOY Holidays operating hours for booking enquiries?',
+        a: 'Our booking desk answers enquiries daily from 6:00 AM to 10:00 PM, with active trip support throughout ongoing tours.',
+      },
+    ],
+  },
+];
 
 export const SEO_LANDING_PAGES = [
+  ...CORE_SEO_PAGES,
   {
     slug: 'best-travel-agency-theni',
     path: '/best-travel-agency-theni',
-    title: 'Best Travel Agency in Theni | Joy Holidays Cumbum',
+    title: 'Best Travel Agency in Theni | JOY Holidays',
     metaDescription:
-      'Discover why families, schools, and colleges choose Joy Holidays as a trusted travel agency in Theni & Cumbum for custom tours and tourist bus rentals.',
-    h1: 'Best Travel Agency in Theni – Joy Holidays',
-    locationBadge: 'Theni District • Cumbum HQ',
+      'Discover why families, schools, and colleges choose JOY Holidays as a trusted travel agency in Theni for custom tours and tourist bus rentals.',
+    h1: 'Best Travel Agency in Theni – JOY Holidays',
+    locationBadge: 'Theni, Tamil Nadu • Primary Service Hub',
     heroImage: '/media/kodaikanal-trip.jpg',
+    heroImageAlt: 'Best Travel Agency in Theni — JOY Holidays hill and group tour routes',
     intro:
-      'Rooted in Cumbum, Theni District, Joy Holidays designs memorable journeys across Tamil Nadu, Kerala, and Karnataka—combining punctual tourist coaches, transparent pricing, and warm local hospitality.',
+      'Based in Theni District, Tamil Nadu, JOY Holidays designs memorable journeys across Tamil Nadu, Kerala, Karnataka, North India, and international destinations—combining punctual tourist coaches, transparent quotations, and warm local hospitality.',
     highlights: [
       'Direct pickups across Theni, Cumbum, Bodinayakanur, Periyakulam & Chinnamanur',
       'Curated Family Tours, College IV Trips, School Excursions & Pilgrimage Yatras',
       'Experienced ghat-road drivers familiar with Kodaikanal, Munnar, Vagamon & Sabarimala',
-      'Instant route planning & itinerary quotes via WhatsApp',
+      'Instant route planning & itinerary quotes via WhatsApp (+91 85260 61799)',
     ],
     localAreas: ['Theni', 'Cumbum', 'Bodinayakanur', 'Periyakulam', 'Chinnamanur', 'Uthamapalayam'],
     faqs: [
       {
-        q: 'Where is Joy Holidays located in Theni District?',
-        a: 'Joy Holidays operates from Cumbum (Kambam) in Theni District, Tamil Nadu, serving pickups across Theni, Bodi, Periyakulam, Chinnamanur, and surrounding towns.',
+        q: 'Where does JOY Holidays operate from in Theni District?',
+        a: 'JOY Holidays serves Theni District as our primary location, coordinating pickups and tour departures across Theni, Cumbum, Bodinayakanur, Periyakulam, Chinnamanur, and surrounding towns.',
       },
       {
-        q: 'What types of tour packages does Joy Holidays offer from Theni?',
-        a: 'We organize family holiday packages, school trips, college industrial visits (IV), Sabarimala & temple pilgrimages, corporate group tours, and private tourist bus rentals.',
+        q: 'What types of tour packages does JOY Holidays offer from Theni?',
+        a: 'We organize tourist bus rentals, family holiday packages, school trips, college industrial visits (IV), corporate tours, party buses, jeep safaris, Sabarimala pilgrimages, and domestic & international packages.',
       },
       {
-        q: 'How can I request a tour quote from Joy Holidays Theni?',
-        a: 'You can use our online Trip Planner or message our WhatsApp desk directly with your destination, travel date, group size, and pickup location.',
+        q: 'How can I request a tour quote from JOY Holidays Theni?',
+        a: 'You can use our online Trip Planner or message our WhatsApp desk (+91 85260 61799) with your destination, travel date, group size, and pickup location.',
       },
     ],
   },
   {
     slug: 'travel-agency-cumbum',
     path: '/travel-agency-cumbum',
-    title: 'Best Travel Agency in Cumbum | Cumbum Travels & Tour Packages | Joy Holidays',
+    title: 'Travel Agency in Cumbum | Bus Rental & Tour Packages from Cumbum | JOY Holidays',
     metaDescription:
-      'Looking for Cumbum travels or tourist bus rental in Cumbum? Joy Holidays offers custom Kodaikanal, Munnar, Vagamon, and Sabarimala packages from Kambam.',
-    h1: 'Trusted Travel Agency in Cumbum (Kambam)',
-    locationBadge: 'Cumbum (Kambam) • Theni District',
+      'Looking for a travel agency serving Cumbum or tourist bus rental in Cumbum? JOY Holidays offers custom Kodaikanal, Munnar, Vagamon, and Sabarimala packages from Cumbum.',
+    h1: 'Travel Agency Serving Cumbum (Kambam) – JOY Holidays',
+    locationBadge: 'Cumbum Service Coverage • Theni District',
     heroImage: '/media/megamalai-trip.jpg',
+    heroImageAlt: 'JOY Holidays tourist coach and tour package service in Cumbum, Theni District',
     intro:
-      'Situated right at the gateway to Kerala and the Western Ghats, Joy Holidays in Cumbum connects families, student groups, and devotees to scenic hill stations and sacred temples effortlessly.',
-    highlights: [
-      '45 minutes to Thekkady & Periyar Wildlife Sanctuary via Kumily',
-      '2 hours to Megamalai High Wavy Mountains & 3 hours to Munnar via Bodimettu',
-      'Dedicated Sabarimala special coaches departing directly from Cumbum',
-      'Doorstep pickup for weddings, family reunions, and school groups',
+      'As part of our Theni District travel operations, JOY Holidays provides full pickup, bus departure, and custom tour coordination for travellers across Cumbum (Kambam) and the Cumbum Valley—situated right along the gateway to Kumily, Thekkady, Vagamon, and Sabarimala.',
+    sections: [
+      {
+        heading: 'Direct Tour Departures & Bus Bookings in Cumbum',
+        subheading: 'Doorstep Group Pickups Without Extra Hassle',
+        body: 'Travellers, schools, colleges, and wedding families in Cumbum, Gudalur, and Uthamapalayam can book private tourist coaches and customized holiday packages directly via phone or WhatsApp (+91 85260 61799), with doorstep pickup scheduled right in Cumbum.',
+      },
+      {
+        heading: 'Fastest Scenic Routes Starting from Cumbum',
+        subheading: 'Thekkady, Megamalai, Vagamon & Sabarimala Corridor',
+        body: 'From Cumbum, Thekkady is roughly 45 minutes via Kumily, Megamalai sits 2 hours away via Chinnamanur, Vagamon is 2.5 hours away, and Sabarimala coaches travel directly along the Kumily–Pamba route.',
+      },
     ],
-    localAreas: ['Cumbum', 'Gudalur', 'Uthamapalayam', 'Chinnamanur', 'Kumily Border'],
+    highlights: [
+      'Direct pickups in Cumbum, Gudalur, Uthamapalayam & Chinnamanur for all tours',
+      '45 minutes to Thekkady & Periyar Wildlife Sanctuary via Kumily pass',
+      '2 hours to Megamalai High Wavy Mountains & 3 hours to Munnar via Bodimettu',
+      'Dedicated Sabarimala, family, school & party bus departures arranged from Cumbum',
+    ],
+    localAreas: ['Cumbum', 'Gudalur', 'Uthamapalayam', 'Chinnamanur', 'Kumily Border', 'Theni'],
+    internalLinks: [
+      { label: 'Tourist Bus Rental in Theni & Cumbum', path: '/bus-rentals' },
+      { label: 'Family & Group Packages', path: '/family-group-tours' },
+      { label: 'Jeep Safari & Adventure Trips', path: '/jeep-safari' },
+      { label: 'Contact JOY Holidays Theni', path: '/contact' },
+    ],
     faqs: [
       {
         q: 'Do you provide tourist bus rental in Cumbum for one-day and multi-day trips?',
-        a: 'Yes. Joy Holidays offers private tourist bus rentals departing directly from Cumbum for one-day getaways, weekend hill trips, weddings, and multi-day South India tours.',
+        a: 'Yes. JOY Holidays arranges private tourist bus pickups directly in Cumbum for one-day getaways, weekend hill trips, weddings, school excursions, and multi-day South India tours.',
       },
       {
         q: 'Which destinations are closest for a quick trip from Cumbum?',
-        a: 'Thekkady (45 mins), Megamalai (2 hrs), Vagamon (2.5 hrs), Munnar (3 hrs), and Kodaikanal (3.5 hrs) are all easily accessible from Cumbum.',
+        a: 'Thekkady (45 mins), Suruli Falls (20 mins), Megamalai (2 hrs), Vagamon (2.5 hrs), Munnar (3 hrs), and Kodaikanal (3.5 hrs) are all easily accessible from Cumbum.',
       },
     ],
   },

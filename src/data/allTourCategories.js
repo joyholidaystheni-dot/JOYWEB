@@ -1,4 +1,4 @@
-// All 20 Tour Categories for JOY HOLIDAYS (https://joyholidaystheni.site/)
+// All 20 Tour Categories for JOY HOLIDAYS (https://joyholidaystheni.online/)
 // Unique descriptions, destinations, itinerary highlights, inclusions, FAQs & zero fabricated pricing.
 
 export const ALL_TOUR_CATEGORIES = [

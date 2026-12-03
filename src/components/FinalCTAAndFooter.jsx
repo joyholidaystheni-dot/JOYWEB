@@ -219,16 +219,19 @@ export function FinalCTAAndFooter({ onPlanJourney, onNavigate, onNavigatePath })
 
           <div className="lg:col-span-2 space-y-3">
             <div className="text-xs uppercase tracking-[0.2em] text-[#FFC629] font-bold">
-              Regional Hubs
+              Services &amp; Hubs
             </div>
             <ul className="space-y-2 text-sm text-[#EAF4FF]/75">
               {[
-                { label: 'Travel Agency Theni', path: '/best-travel-agency-theni' },
+                { label: 'About JOY Holidays', path: '/about' },
+                { label: 'Tourist Bus Rentals', path: '/bus-rentals' },
+                { label: 'Tour Packages', path: '/tour-packages' },
+                { label: 'College IV Tours', path: '/college-iv-tours' },
+                { label: 'School Tours', path: '/school-tours' },
+                { label: 'Party & DJ Bus', path: '/party-bus' },
+                { label: 'Jeep Safari', path: '/jeep-safari' },
                 { label: 'Travel Agency Cumbum', path: '/travel-agency-cumbum' },
-                { label: 'Theni Tour Packages', path: '/theni-tour-packages' },
-                { label: 'Kodaikanal Packages', path: '/kodaikanal-tour-packages' },
-                { label: 'Kerala Packages', path: '/kerala-tour-packages' },
-                { label: 'Travel Guides', path: '/guides' },
+                { label: 'Contact Us', path: '/contact' },
               ].map((hub) => (
                 <li key={hub.path}>
                   <a
@@ -248,7 +251,7 @@ export function FinalCTAAndFooter({ onPlanJourney, onNavigate, onNavigatePath })
 
           <div className="lg:col-span-3 space-y-3">
             <div className="text-xs uppercase tracking-[0.2em] text-[#FFC629] font-bold">
-              Office &amp; Reservations
+              Theni Desk &amp; Reservations
             </div>
             <ul className="space-y-3 text-sm text-[#EAF4FF]/85">
               <li className="flex items-start gap-2.5">

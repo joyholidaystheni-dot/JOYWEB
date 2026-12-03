@@ -5,24 +5,40 @@ import { buildWhatsAppUrl } from '../data/joyData';
 
 const HOMEPAGE_FAQS = [
   {
-    q: 'Where does Joy Holidays operate pickups from?',
-    a: 'Our primary base is Cumbum in Theni District, Tamil Nadu. We regularly coordinate doorstep and group pickups across Cumbum, Theni, Bodinayakanur, Periyakulam, Chinnamanur, Uthamapalayam, Madurai, and Dindigul.',
+    q: 'Which travel services does JOY Holidays provide in Theni?',
+    a: 'JOY Holidays provides tourist bus rentals, family and group tour packages, college industrial visit (IV) tours, school educational trips, corporate tours, party and DJ bus rentals, jeep safari adventure trips, and customized domestic and international holiday itineraries.',
   },
   {
-    q: 'What types of tour packages and bus rentals do you offer?',
-    a: 'We organize Family Tours, College Industrial Visit (IV) Tours, School Excursions, Sabarimala & South India Pilgrimages, Weekend & One-Day Escapes, Group Tours, and Private Tourist Bus / Traditional Coach Charters.',
+    q: 'Does JOY Holidays offer tourist bus rentals?',
+    a: 'Yes. JOY Holidays offers private tourist bus rentals and charter coaches from Theni with pickups available across Cumbum and surrounding towns for hill-station trips, weddings, pilgrimages, and institutional excursions.',
   },
   {
-    q: 'How do pricing and availability work?',
-    a: 'Because group sizes, vehicle preferences, stay options, and travel dates vary for every trip, we provide transparent customized quotations ("Enquire for Price") rather than generic flat rates. Send your dates and headcount via our Trip Finder or WhatsApp for a tailored quote.',
+    q: 'What bus seating capacities are available?',
+    a: 'JOY Holidays arranges vehicles and tourist coaches matched to your group size, including minibuses, luxury tourist coaches, traditional coaches, and multi-seater buses for families, school batches, and large college departments. Contact our WhatsApp desk with your exact headcount to confirm vehicle availability.',
   },
   {
-    q: 'Can we customize a multi-city itinerary across Tamil Nadu, Kerala, and Karnataka?',
-    a: 'Yes! Whether you want a 3-day Munnar–Thekkady–Vagamon circuit, Alleppey houseboats paired with Wayanad, or a Bangalore–Mysore–Coorg–Wonderla tour, our team designs routes around your exact schedule.',
+    q: 'Does JOY Holidays arrange college IV tours?',
+    a: 'Yes. We organize custom college Industrial Visit (IV) tours to Bangalore, Mysore, Coorg, Kochi, Wonderla, Goa, and Tamil Nadu destinations with coach transport, stay coordination, and scheduled group halts.',
   },
   {
-    q: 'How far in advance should school, college IV, or Sabarimala groups book?',
-    a: 'For peak holiday seasons, college IV months, and Sabarimala Mandala/Makaravilakku dates, we recommend reaching out 2 to 4 weeks ahead so we can lock in your preferred dates and coach.',
+    q: 'Does JOY Holidays provide school educational trips?',
+    a: 'Yes. JOY Holidays organizes teacher-supervised school excursions and one-day educational trips with punctual route schedules, ghat-experienced drivers, and vetted group stopovers.',
+  },
+  {
+    q: 'Can families book customized tour packages?',
+    a: 'Yes. Families can customize destinations, travel dates, vehicle type, hotel options, and sightseeing pace for elder- and kid-friendly holidays across Tamil Nadu, Kerala, Karnataka, and beyond.',
+  },
+  {
+    q: 'Does JOY Holidays serve Cumbum?',
+    a: 'Yes. Alongside Theni, JOY Holidays provides direct trip pickups, tourist bus departures, and tour coordination for travellers in Cumbum, Bodinayakanur, Periyakulam, Andipatti, Uthamapalayam, and Chinnamanur.',
+  },
+  {
+    q: 'Are domestic and international tour packages available?',
+    a: 'Yes. We coordinate South India and North India domestic holiday tours (Kerala, Kodaikanal, Ooty, Goa, Mysore, Coorg, Manali, Kashmir, Rajasthan) as well as international packages including Dubai, Singapore, Malaysia, Thailand, Bali, Maldives, and Sri Lanka.',
+  },
+  {
+    q: 'Does JOY Holidays provide party bus services?',
+    a: 'Yes. JOY Holidays offers illuminated coach charters with music and lighting setups for friend groups, campus farewells, club celebrations, and special group outings departing from Theni and Cumbum.',
   },
 ];
 
@@ -31,6 +47,7 @@ export function FaqSection() {
 
   return (
     <section
+      id="faq"
       aria-label="Frequently Asked Questions"
       className="cv-auto relative py-20 sm:py-24 px-4 sm:px-8 lg:px-12 bg-white text-[#10243B] border-t border-[#092A4C]/10"
     >
@@ -38,10 +55,10 @@ export function FaqSection() {
         <div className="text-center space-y-3">
           <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.26em] text-[#092A4C] font-bold">
             <HelpCircle className="w-4 h-4 text-[#FFC629]" />
-            <span>Common Questions</span>
+            <span>Answers for Travellers in Theni &amp; Cumbum</span>
           </div>
           <h2 className="font-editorial font-bold text-3xl sm:text-5xl text-[#06172D] tracking-tight">
-            Planning <span className="italic font-normal text-[#092A4C]">Clarity</span>
+            Frequently Asked <span className="italic font-normal text-[#092A4C]">Questions</span>
           </h2>
         </div>
 
@@ -91,13 +108,13 @@ export function FaqSection() {
 
         <div className="text-center pt-2">
           <a
-            href={buildWhatsAppUrl('Hello JOY HOLIDAYS! I have a question about booking a trip.')}
+            href={buildWhatsAppUrl('Hello JOY Holidays! I have a question about booking a trip from Theni.')}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#06172D] hover:text-[#092A4C] underline"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#06172D] hover:bg-[#092A4C] text-[#FFC629] font-bold text-xs uppercase tracking-[0.16em] shadow-lg transition-colors"
           >
-            <MessageCircle className="w-4 h-4 text-emerald-600" />
-            <span>Have another question? Ask our Cumbum desk on WhatsApp</span>
+            <MessageCircle className="w-4 h-4" />
+            <span>Ask Our Theni Desk on WhatsApp</span>
           </a>
         </div>
       </div>

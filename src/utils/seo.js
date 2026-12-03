@@ -1,11 +1,11 @@
 import { SITE_ORIGIN } from '../data/seoData';
 
 const DEFAULT_SEO = {
-  title: 'JOY Holidays | Best Travel Agency in Theni',
+  title: 'JOY Holidays Theni | Best Travel Agency & Bus Rentals',
   description:
-    'Looking for the best travel agency in Theni? Explore family tours, college IV trips, school tours, Sabarimala, domestic and international holiday packages with JOY Holidays.',
+    'Looking for a travel agency in Theni? Explore tourist bus rentals, family tour packages, college IV trips, school tours, corporate travel, party buses and adventure trips with JOY Holidays.',
   path: '/',
-  image: `${SITE_ORIGIN}/media/gallery-1.jpg`,
+  image: `${SITE_ORIGIN}/media/joy-holidays-theni-tourist-bus.jpg`,
 };
 
 function upsertMetaTag(attrName, attrValue, content) {
@@ -182,15 +182,13 @@ export function applyRouteSeo({
       provider: {
         '@type': 'TravelAgency',
         '@id': `${SITE_ORIGIN}/#travelagency`,
-        name: 'JOY HOLIDAYS',
+        name: 'JOY Holidays',
         telephone: '+91-85260-61799',
         email: 'joyholidaystheni@gmail.com',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Cumbum',
-          addressLocality: 'Theni District',
+          addressLocality: 'Theni',
           addressRegion: 'TN',
-          postalCode: '625516',
           addressCountry: 'IN',
         },
       },

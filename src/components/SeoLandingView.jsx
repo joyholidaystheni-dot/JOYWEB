@@ -74,12 +74,34 @@ export function SeoLandingView({ page, onNavigatePath }) {
             <div className="relative rounded-3xl overflow-hidden border border-[#092A4C]/15 aspect-[4/3] shadow-editorial">
               <img
                 src={page.heroImage}
-                alt={`${page.h1} — ${BRAND.name} ${BRAND.location}`}
+                alt={page.heroImageAlt || `${page.h1} — ${BRAND.name} Theni, Tamil Nadu`}
+                loading="lazy"
                 className="w-full h-full object-cover"
               />
             </div>
           </div>
         </header>
+
+        {Array.isArray(page.sections) && page.sections.length > 0 && (
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {page.sections.map((sec) => (
+              <article
+                key={sec.heading}
+                className="p-6 sm:p-7 rounded-3xl bg-white border border-[#092A4C]/12 shadow-sm space-y-2.5"
+              >
+                <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[#06172D]">
+                  {sec.heading}
+                </h2>
+                {sec.subheading && (
+                  <h3 className="text-xs uppercase tracking-[0.18em] text-[#092A4C] font-bold">
+                    {sec.subheading}
+                  </h3>
+                )}
+                <p className="text-sm sm:text-base text-[#10243B]/80 leading-relaxed">{sec.body}</p>
+              </article>
+            ))}
+          </section>
+        )}
 
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-[#EAF4FF] border border-[#092A4C]/12 space-y-5">
@@ -148,9 +170,8 @@ export function SeoLandingView({ page, onNavigatePath }) {
                   >
                     <span className="font-display font-bold text-base text-[#06172D]">{faq.q}</span>
                     <ChevronDown
-                      className={`w-5 h-5 text-[#092A4C] shrink-0 transition-transform ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
+                      className={`w-5 h-5 text-[#092A4C] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''
+                        }`}
                     />
                   </button>
                   {isOpen && (
@@ -167,10 +188,15 @@ export function SeoLandingView({ page, onNavigatePath }) {
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-6 border-t border-[#092A4C]/12">
           <div className="space-y-3">
             <h2 className="font-editorial text-lg font-bold text-[#06172D]">
-              Explore More Regional &amp; Package Pages
+              {(page.internalLinks && page.internalLinks.length > 0)
+                ? 'Related Travel Services & Pages'
+                : 'Explore More Regional & Package Pages'}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {siblingPages.map((sp) => (
+              {(page.internalLinks && page.internalLinks.length > 0
+                ? page.internalLinks.map((lnk) => ({ slug: lnk.path, path: lnk.path, h1: lnk.label }))
+                : siblingPages
+              ).map((sp) => (
                 <a
                   key={sp.slug}
                   href={sp.path}

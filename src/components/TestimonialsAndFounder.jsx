@@ -6,11 +6,18 @@ import {
   ArrowRight,
   MessageCircle,
   Pause,
+  Phone,
   Play,
   Quote,
   UserCheck,
 } from 'lucide-react';
-import { BRAND, OWNER_PROFILE, VIDEO_REVIEWS, buildWhatsAppUrl } from '../data/joyData';
+import {
+  BRAND,
+  MANAGING_DIRECTOR,
+  OWNER_PROFILE,
+  VIDEO_REVIEWS,
+  buildWhatsAppUrl,
+} from '../data/joyData';
 import { MagneticButton } from './MotionPrimitives';
 import { CinematicVideoModal } from './BrandedVideoPlayer';
 
@@ -347,6 +354,64 @@ export function TestimonialsAndFounder() {
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Talk To The Founder ↗</span>
+              </MagneticButton>
+            </div>
+          </div>
+        </div>
+
+        {/* Managing Director Card Below Founder */}
+        <div className="rounded-[2.25rem] bg-[#EAF4FF] text-[#10243B] border border-[#092A4C]/12 p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center shadow-editorial">
+          <div className="lg:col-span-4 relative">
+            <div className="relative rounded-[1.75rem] overflow-hidden border border-[#092A4C]/15 bg-[#06172D] aspect-[4/5] shadow-xl">
+              <img
+                src={MANAGING_DIRECTOR.portrait}
+                alt={`${MANAGING_DIRECTOR.name} — Managing Director of JOY Holidays Theni`}
+                loading="lazy"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-8 space-y-4">
+            <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-[#092A4C] font-bold">
+              <UserCheck className="w-4 h-4 text-[#FFC629]" />
+              <span>LEADERSHIP • {MANAGING_DIRECTOR.role}</span>
+            </div>
+
+            <div className="space-y-1">
+              <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-[#06172D] tracking-tight">
+                {MANAGING_DIRECTOR.name}
+              </h3>
+              <div className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#092A4C]">
+                Managing Director • JOY Holidays
+              </div>
+            </div>
+
+            <div className="h-[2px] w-16 bg-[#FFC629]" />
+
+            <p className="text-sm sm:text-base text-[#10243B]/80 leading-relaxed max-w-2xl">
+              {MANAGING_DIRECTOR.intro}
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <MagneticButton
+                href={`tel:${MANAGING_DIRECTOR.phoneDisplay.replace(/\s+/g, '')}`}
+                className="px-6 py-3.5 rounded-full bg-[#06172D] hover:bg-[#092A4C] text-[#FFC629] font-extrabold text-xs uppercase tracking-[0.14em] gap-2 shadow-lg"
+              >
+                <Phone className="w-4 h-4" />
+                <span>Call {MANAGING_DIRECTOR.phoneDisplay}</span>
+              </MagneticButton>
+
+              <MagneticButton
+                href={`https://wa.me/${MANAGING_DIRECTOR.whatsappNumber}?text=${encodeURIComponent(
+                  `Hello ${MANAGING_DIRECTOR.name} (${BRAND.name})! I would like to enquire about tour packages or bus rental.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs uppercase tracking-[0.14em] gap-2 shadow-lg"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp Jana ↗</span>
               </MagneticButton>
             </div>
           </div>

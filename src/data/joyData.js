@@ -1,11 +1,11 @@
 // Centralized brand, destination, service, fleet, gallery, and trust data for JOY HOLIDAYS
 
 export const BRAND = {
-  name: 'JOY HOLIDAYS',
+  name: 'JOY Holidays',
   tagline: 'EVERY JOURNEY BEGINS WITH JOY.',
-  trustLine: 'JOY HOLIDAYS – YOUR TRUSTED TRAVEL PARTNER IN THENI.',
-  location: 'Cumbum, Theni District, Tamil Nadu, India',
-  shortLocation: 'Cumbum • Theni District',
+  trustLine: 'JOY Holidays – Your Trusted Travel Partner in Theni.',
+  location: 'Theni District (Serving Cumbum & Nearby Towns), Tamil Nadu, India',
+  shortLocation: 'Theni • Cumbum • Tamil Nadu',
   // Official Joy Holidays contact & social details
   whatsappNumber: '918526061799',
   phoneDisplay: '+91 85260 61799',
@@ -619,12 +619,22 @@ export const VIDEO_REVIEWS = [
 
 export const OWNER_PROFILE = {
   name: 'John Clinton',
-  editableNote: 'FOUNDER & MANAGING DIRECTOR • JOY HOLIDAYS',
-  designation: 'Founder & Managing Director • JOY HOLIDAYS, Cumbum',
+  editableNote: 'FOUNDER • JOY HOLIDAYS',
+  designation: 'Founder • JOY Holidays, Theni',
   portrait: '/founder-suit.jpg',
   experienceHighlight: 'Hands-on Western Ghats & South India Tour Experience',
   intro:
-    'Rooted in Cumbum, Theni District, John Clinton built Joy Holidays with years of hands-on experience on South India’s mountain passes and highways—personally overseeing route timing, ghat-road safety, and warm hospitality for families, schools, college IV batches, and Sabarimala pilgrims.',
+    'Rooted in Theni District, John Clinton built Joy Holidays with years of hands-on experience on South India’s mountain passes and highways—personally overseeing route timing, ghat-road safety, and warm hospitality for families, schools, college IV batches, and Sabarimala pilgrims.',
   philosophy:
     '“Travel More... Live Better... Every journey begins with joy—we treat every passenger like family and every mile as a promise.”',
+};
+
+export const MANAGING_DIRECTOR = {
+  name: 'Jana',
+  role: 'MANAGING DIRECTOR • JOY HOLIDAYS',
+  phoneDisplay: '+91 70107 19687',
+  whatsappNumber: '917010719687',
+  portrait: '/jana-md.jpg',
+  intro:
+    'Overseeing day-to-day tour operations, group bookings, college IV schedules, and tourist coach coordination across Theni, Cumbum, and South India with prompt, customer-first support.',
 };

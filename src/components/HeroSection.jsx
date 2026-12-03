@@ -181,7 +181,7 @@ export function HeroSection({
 
             {/* SEO H1 preserved cleanly */}
             <h1 className="sr-only">
-              Discover the Best Holiday Experiences with Joy Holidays in Theni
+              JOY Holidays – Your Trusted Travel Partner in Theni
             </h1>
 
             <div className="space-y-1">

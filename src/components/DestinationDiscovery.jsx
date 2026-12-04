@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ResponsiveImage } from './ResponsiveImage';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -14,8 +13,6 @@ import {
 import { DESTINATIONS, buildWhatsAppUrl } from '../data/joyData';
 import { MagneticButton, PerspectiveTiltCard } from './MotionPrimitives';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export function DestinationDiscovery({ onSelectDestination }) {
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
@@ -26,50 +23,86 @@ export function DestinationDiscovery({ onSelectDestination }) {
   const [expandedDest, setExpandedDest] = useState(null);
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const mm = gsap.matchMedia();
-    const ctx = gsap.context(() => {
-      // Desktop (>= 1024px): True GSAP ScrollTrigger Pinned Horizontal Scrolling
-      mm.add('(min-width: 1024px)', () => {
-        const track = trackRef.current;
-        const section = sectionRef.current;
-        if (!track || !section) return;
+    const desktopQuery = window.matchMedia('(min-width: 1024px)');
+    let cancelled = false;
+    let initializing = false;
+    let mediaContext;
+    let animationContext;
 
-        const getScrollDistance = () =>
-          Math.max(0, track.scrollWidth - window.innerWidth + 120);
+    const initializeAnimations = async () => {
+      if (!desktopQuery.matches || initializing || mediaContext) return;
+      initializing = true;
+      let modules;
+      try {
+        modules = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
+      } finally {
+        initializing = false;
+      }
 
-        const tween = gsap.to(track, {
-          x: () => -getScrollDistance(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            pin: true,
-            scrub: 0.85,
-            start: 'top top',
-            end: () => `+=${getScrollDistance()}`,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              const p = self.progress;
-              setScrollPct(p * 100);
-              const idx = Math.min(
-                DESTINATIONS.length - 1,
-                Math.max(0, Math.round(p * (DESTINATIONS.length - 1)))
-              );
-              setActiveIndex(idx);
+      const [{ default: gsap }, { ScrollTrigger }] = modules;
+      if (cancelled || !desktopQuery.matches) return;
+
+      gsap.registerPlugin(ScrollTrigger);
+      mediaContext = gsap.matchMedia();
+      animationContext = gsap.context(() => {
+        mediaContext.add('(min-width: 1024px)', () => {
+          const track = trackRef.current;
+          const section = sectionRef.current;
+          if (!track || !section) return;
+
+          const getScrollDistance = () =>
+            Math.max(0, track.scrollWidth - window.innerWidth + 120);
+
+          const tween = gsap.to(track, {
+            x: () => -getScrollDistance(),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section,
+              pin: true,
+              scrub: 0.85,
+              start: 'top top',
+              end: () => `+=${getScrollDistance()}`,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                const p = self.progress;
+                setScrollPct(p * 100);
+                const idx = Math.min(
+                  DESTINATIONS.length - 1,
+                  Math.max(0, Math.round(p * (DESTINATIONS.length - 1)))
+                );
+                setActiveIndex(idx);
+              },
             },
-          },
+          });
+
+          stRef.current = tween.scrollTrigger;
         });
+      }, sectionRef);
+    };
 
-        stRef.current = tween.scrollTrigger;
-      });
-    }, sectionRef);
+    const handleViewportChange = () => {
+      if (desktopQuery.matches) {
+        initializeAnimations();
+        return;
+      }
 
-    return () => {
       stRef.current = null;
-      mm.revert();
-      ctx.revert();
+      mediaContext?.revert();
+      animationContext?.revert();
+      mediaContext = undefined;
+      animationContext = undefined;
+    };
+
+    desktopQuery.addEventListener('change', handleViewportChange);
+    initializeAnimations();
+    return () => {
+      cancelled = true;
+      desktopQuery.removeEventListener('change', handleViewportChange);
+      stRef.current = null;
+      mediaContext?.revert();
+      animationContext?.revert();
     };
   }, []);
 
@@ -168,10 +201,11 @@ export function DestinationDiscovery({ onSelectDestination }) {
                         : 'lg:scale-[0.92] lg:opacity-70 border-white/12 hover:opacity-100 hover:border-white/30'
                     }`}
                   >
-                    <img
+                    <ResponsiveImage
                       src={dest.image}
                       alt={`${dest.name} — ${dest.tag}`}
                       loading="lazy"
+                      sizes="(max-width: 640px) 78vw, (max-width: 1024px) 320px, 350px"
                       draggable={false}
                       className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
                         isSabarimala ? 'sepia-[0.28] brightness-90 contrast-105' : ''
@@ -273,7 +307,7 @@ export function DestinationDiscovery({ onSelectDestination }) {
               </button>
 
               <div className="relative h-64 md:h-auto">
-                <img
+                <ResponsiveImage
                   src={expandedDest.image}
                   alt={expandedDest.name}
                   className="w-full h-full object-cover"

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { ResponsiveImage } from './ResponsiveImage';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Compass, Sparkles } from 'lucide-react';
@@ -121,7 +122,7 @@ export function ScrollStorytelling({ onSelectStoryDestination }) {
               className="story-chapter relative min-h-[74vh] sm:min-h-[82vh] flex items-end"
             >
               <div className="story-mask-frame absolute inset-0 overflow-hidden bg-[#092A4C] border border-white/15">
-                <img
+                <ResponsiveImage
                   src={chap.image}
                   alt={`${chap.location} — ${chap.subtitle}`}
                   loading="lazy"

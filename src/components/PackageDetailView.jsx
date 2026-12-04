@@ -1,4 +1,5 @@
 import React from 'react';
+import { ResponsiveImage } from './ResponsiveImage';
 import {
   ArrowLeft,
   ArrowRight,
@@ -20,9 +21,12 @@ export function PackageDetailView({ pkg, onNavigatePath }) {
     <div className="bg-white text-[#10243B] min-h-screen">
       {/* Cinematic Destination Hero */}
       <section className="relative pt-28 pb-16 px-4 sm:px-8 lg:px-12 bg-[#06172D] text-white overflow-hidden">
-        <img
+        <ResponsiveImage
           src={pkg.image}
           alt={pkg.title}
+          loading="eager"
+          fetchPriority="high"
+          sizes="100vw"
           className="absolute inset-0 w-full h-full object-cover opacity-35"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#06172D] via-[#06172D]/70 to-[#06172D]/85" />
@@ -94,7 +98,7 @@ export function PackageDetailView({ pkg, onNavigatePath }) {
                 key={i}
                 className="rounded-2xl overflow-hidden aspect-[4/3] border border-[#092A4C]/12 shadow-md"
               >
-                <img
+                <ResponsiveImage
                   src={imgSrc}
                   alt={`${pkg.title} highlight ${i + 1}`}
                   loading="lazy"
@@ -195,7 +199,7 @@ export function PackageDetailView({ pkg, onNavigatePath }) {
                 className="group rounded-2xl overflow-hidden border border-[#092A4C]/12 bg-[#EAF4FF]/40 hover:bg-[#EAF4FF] transition-colors"
               >
                 <div className="h-40 overflow-hidden">
-                  <img
+                  <ResponsiveImage
                     src={sp.image}
                     alt={sp.title}
                     loading="lazy"

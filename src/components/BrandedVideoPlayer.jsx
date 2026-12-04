@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { getOptimizedImageUrl, ResponsiveImage } from './ResponsiveImage';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Compass,
@@ -30,10 +31,11 @@ export function BrandedVideoPlayer({
 }) {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(autoPlay);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [progress, setProgress] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isInView, setIsInView] = useState(false);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -42,6 +44,7 @@ export function BrandedVideoPlayer({
 
     const io = new IntersectionObserver(
       ([entry]) => {
+        setIsInView(entry.isIntersecting);
         if (!entry.isIntersecting && !vid.paused) {
           vid.pause();
           setIsPlaying(false);
@@ -103,12 +106,14 @@ export function BrandedVideoPlayer({
       <video
         ref={videoRef}
         src={src}
-        poster={poster}
-        autoPlay={autoPlay}
+        poster={getOptimizedImageUrl(poster, 800)}
+        autoPlay={autoPlay && isInView}
         loop={loop}
         muted={isMuted}
         playsInline
-        preload={autoPlay ? 'metadata' : 'none'}
+        preload="none"
+        width="1280"
+        height="720"
         onLoadedData={() => setIsLoaded(true)}
         onTimeUpdate={handleTimeUpdate}
         onEnded={() => !loop && setIsPlaying(false)}
@@ -120,7 +125,7 @@ export function BrandedVideoPlayer({
       {/* Subtle Corner Branded Badge */}
       {showBadge && (
         <div className="absolute top-4 left-4 flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#06172D]/75 backdrop-blur-md border border-white/15 pointer-events-none">
-          <img
+          <ResponsiveImage
             src="/joy-logo.jpg"
             alt="JOY HOLIDAYS"
             className="w-5 h-5 rounded-full object-cover"
@@ -258,10 +263,13 @@ export function CinematicVideoModal({ item, onClose }) {
             <div className="rounded-3xl overflow-hidden bg-black border border-white/15 shadow-2xl">
               <video
                 src={item.src}
-                poster={item.poster}
+                poster={getOptimizedImageUrl(item.poster, 800)}
                 controls
                 autoPlay
                 playsInline
+                preload="none"
+                width="1280"
+                height="720"
                 className="w-full max-h-[75vh] object-contain"
               />
             </div>

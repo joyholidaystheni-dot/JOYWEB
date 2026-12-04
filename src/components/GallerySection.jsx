@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { getOptimizedImageUrl, ResponsiveImage } from './ResponsiveImage';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -127,11 +128,11 @@ export function GallerySection() {
                   loop
                   playsInline
                   preload="none"
-                  poster={item.poster}
+                  poster={getOptimizedImageUrl(item.poster, 800)}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
               ) : (
-                <img
+                <ResponsiveImage
                   src={item.src}
                   alt={`${item.title} — ${item.location}`}
                   loading="lazy"
@@ -175,7 +176,7 @@ export function GallerySection() {
               onClick={() => setLightboxItem(stripItem)}
               className="w-56 h-36 rounded-2xl overflow-hidden shrink-0 border border-[#092A4C]/12 shadow-sm hover:scale-[1.03] transition-transform"
             >
-              <img
+              <ResponsiveImage
                 src={stripItem.src}
                 alt={stripItem.title}
                 loading="lazy"
@@ -218,13 +219,14 @@ export function GallerySection() {
                     controls
                     autoPlay
                     playsInline
-                    poster={lightboxItem.poster}
+                    preload="none"
+                    poster={getOptimizedImageUrl(lightboxItem.poster, 800)}
                     className="w-full max-h-[78vh] object-contain"
                   >
                     <source src={lightboxItem.src} type="video/mp4" />
                   </video>
                 ) : (
-                  <img
+                  <ResponsiveImage
                     src={lightboxItem.src}
                     alt={lightboxItem.title}
                     className="w-full max-h-[78vh] object-contain"

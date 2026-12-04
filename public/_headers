@@ -5,17 +5,33 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-# Long-term caching for hashed JS/CSS assets (Vite adds content hash to filenames)
+# Long-term caching for fingerprinted JS/CSS and generated media assets
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Media assets — cache for 7 days
+# Content-hashed WebP variants
+/media/optimized/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Source media fallback — cache for 7 days
 /media/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/media/mobile/*
+  Cache-Control: public, max-age=31536000, immutable
 
 # HTML pages — always revalidate
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
+/*/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Locally hosted, versioned web fonts
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
 
 # Sitemap and robots — short cache
 /sitemap.xml

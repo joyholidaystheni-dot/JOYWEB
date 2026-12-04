@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import { BRAND, buildWhatsAppUrl } from './data/joyData';
@@ -33,32 +33,65 @@ const HOMEPAGE_FAQS = [
     q: 'Is Joy Holidays the best travel agency in Theni?',
     a: 'Joy Holidays is a trusted travel agency in Theni District, operating from Cumbum. We serve families, schools, colleges, and corporate groups across Theni, Cumbum, Bodinayakanur, Periyakulam, and surrounding areas with curated tour packages and tourist bus services.',
   },
-];import {
+];
+import {
   CustomCursor,
   LoadingCurtain,
   ScrollProgressBar,
 } from './components/MotionPrimitives';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { DestinationDiscovery } from './components/DestinationDiscovery';
-import { FeaturedItinerarySection } from './components/FeaturedItinerarySection';
-import { PackagesSection } from './components/PackagesSection';
-import { ServicesSection } from './components/ServicesSection';
-import { TripVideoShowcase } from './components/TripVideoShowcase';
-import { BusShowcase } from './components/BusShowcase';
-import { GallerySection } from './components/GallerySection';
-import { TrustAndProcess } from './components/TrustAndProcess';
-import { TestimonialsAndFounder } from './components/TestimonialsAndFounder';
-import { FaqSection } from './components/FaqSection';
-import { TourCategoriesBand } from './components/TourCategoriesBand';
-import { LocalGuidesBand } from './components/LocalGuidesBand';
-import { ContactSection } from './components/ContactSection';
-import { FinalCTAAndFooter } from './components/FinalCTAAndFooter';
 
-// Performance Engineering: Lazy-load heavy 3D Three.js globe and subpage views
+const DestinationDiscovery = lazy(() =>
+  import('./components/DestinationDiscovery').then((m) => ({ default: m.DestinationDiscovery }))
+);
+const FeaturedItinerarySection = lazy(() =>
+  import('./components/FeaturedItinerarySection').then((m) => ({
+    default: m.FeaturedItinerarySection,
+  }))
+);
+const PackagesSection = lazy(() =>
+  import('./components/PackagesSection').then((m) => ({ default: m.PackagesSection }))
+);
+const ServicesSection = lazy(() =>
+  import('./components/ServicesSection').then((m) => ({ default: m.ServicesSection }))
+);
+const TripVideoShowcase = lazy(() =>
+  import('./components/TripVideoShowcase').then((m) => ({ default: m.TripVideoShowcase }))
+);
 const TravelGlobeSection = lazy(() =>
   import('./components/TravelGlobeSection').then((m) => ({ default: m.TravelGlobeSection }))
 );
+const GallerySection = lazy(() =>
+  import('./components/GallerySection').then((m) => ({ default: m.GallerySection }))
+);
+const BusShowcase = lazy(() =>
+  import('./components/BusShowcase').then((m) => ({ default: m.BusShowcase }))
+);
+const TrustAndProcess = lazy(() =>
+  import('./components/TrustAndProcess').then((m) => ({ default: m.TrustAndProcess }))
+);
+const TestimonialsAndFounder = lazy(() =>
+  import('./components/TestimonialsAndFounder').then((m) => ({
+    default: m.TestimonialsAndFounder,
+  }))
+);
+const FaqSection = lazy(() =>
+  import('./components/FaqSection').then((m) => ({ default: m.FaqSection }))
+);
+const ContactSection = lazy(() =>
+  import('./components/ContactSection').then((m) => ({ default: m.ContactSection }))
+);
+const TourCategoriesBand = lazy(() =>
+  import('./components/TourCategoriesBand').then((m) => ({ default: m.TourCategoriesBand }))
+);
+const LocalGuidesBand = lazy(() =>
+  import('./components/LocalGuidesBand').then((m) => ({ default: m.LocalGuidesBand }))
+);
+const FinalCTAAndFooter = lazy(() =>
+  import('./components/FinalCTAAndFooter').then((m) => ({ default: m.FinalCTAAndFooter }))
+);
+
 const PackageDetailView = lazy(() =>
   import('./components/PackageDetailView').then((m) => ({ default: m.PackageDetailView }))
 );
@@ -80,6 +113,45 @@ function normalizePath(p) {
   return p.endsWith('/') ? p.slice(0, -1) : p;
 }
 
+function DeferredSection({ children, minHeight = 520, sectionId }) {
+  const sectionRef = useRef(null);
+  const [isNearViewport, setIsNearViewport] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    if (!('IntersectionObserver' in window)) {
+      setIsNearViewport(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setIsNearViewport(true);
+        observer.disconnect();
+      },
+      { rootMargin: '350px 0px' }
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={sectionRef}
+      data-section-id={sectionId}
+      style={isNearViewport ? undefined : { minHeight }}
+    >
+      {isNearViewport && (
+        <Suspense fallback={<div style={{ minHeight }} aria-hidden="true" />}>
+          {children}
+        </Suspense>
+      )}
+    </div>
+  );
+}
+
 export function App() {
   const [currentPath, setCurrentPath] = useState(() => normalizePath(window.location.pathname));
   const [activeSection, setActiveSection] = useState('home');
@@ -88,7 +160,18 @@ export function App() {
   const [packageFilterCat, setPackageFilterCat] = useState('All Packages');
 
   useEffect(() => {
-    initGA4IfConfigured();
+    let timer;
+    const initializeAnalytics = () => {
+      timer = window.setTimeout(initGA4IfConfigured, 3000);
+    };
+
+    if (document.readyState === 'complete') initializeAnalytics();
+    else window.addEventListener('load', initializeAnalytics, { once: true });
+
+    return () => {
+      window.removeEventListener('load', initializeAnalytics);
+      window.clearTimeout(timer);
+    };
   }, []);
 
   useEffect(() => {
@@ -238,7 +321,9 @@ export function App() {
     const observers = [];
 
     sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
+      const el =
+        document.getElementById(id) ||
+        document.querySelector(`[data-section-id="${id}"]`);
       if (!el) return;
       const io = new IntersectionObserver(
         ([entry]) => {
@@ -263,15 +348,18 @@ export function App() {
   };
 
   const scrollToSection = (id) => {
+    const findSection = () =>
+      document.getElementById(id) || document.querySelector(`[data-section-id="${id}"]`);
+
     if (currentPath !== '/') {
       window.history.pushState({}, '', '/');
       setCurrentPath('/');
       setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        findSection()?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 140);
       return;
     }
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    findSection()?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const handleOpenPlanner = () => {
@@ -302,6 +390,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-white text-[#10243B] selection:bg-[#FFC629] selection:text-[#06172D]">
+      <div id="scroll-top-sentinel" className="absolute top-10 h-px w-px" aria-hidden="true" />
       <LoadingCurtain />
       <ScrollProgressBar />
       <CustomCursor />
@@ -350,49 +439,79 @@ export function App() {
                     preselectedCategory={preselectedCategory}
                   />
 
-                  <DestinationDiscovery onSelectDestination={handleSelectDestination} />
+                  <DeferredSection minHeight={700} sectionId="destinations">
+                    <DestinationDiscovery onSelectDestination={handleSelectDestination} />
+                  </DeferredSection>
 
-                  <FeaturedItinerarySection
-                    onOpenPackage={(slug) => navigatePath(`/packages/${slug}`)}
-                  />
+                  <DeferredSection minHeight={900}>
+                    <FeaturedItinerarySection
+                      onOpenPackage={(slug) => navigatePath(`/packages/${slug}`)}
+                    />
+                  </DeferredSection>
 
-                  <PackagesSection
-                    activeCategory={packageFilterCat}
-                    onOpenPackageDetail={(slug) => navigatePath(`/packages/${slug}`)}
-                  />
+                  <DeferredSection minHeight={900} sectionId="packages">
+                    <PackagesSection
+                      activeCategory={packageFilterCat}
+                      onOpenPackageDetail={(slug) => navigatePath(`/packages/${slug}`)}
+                    />
+                  </DeferredSection>
 
-                  <ServicesSection onSelectCategory={handleSelectPackageCategory} />
+                  <DeferredSection minHeight={800} sectionId="services">
+                    <ServicesSection onSelectCategory={handleSelectPackageCategory} />
+                  </DeferredSection>
 
-                  <TripVideoShowcase />
+                  <DeferredSection minHeight={700}>
+                    <TripVideoShowcase />
+                  </DeferredSection>
 
-                  <TravelGlobeSection onPlanLocation={handleSelectDestination} />
+                  <DeferredSection minHeight={700}>
+                    <TravelGlobeSection onPlanLocation={handleSelectDestination} />
+                  </DeferredSection>
 
-                  <GallerySection />
+                  <DeferredSection minHeight={900} sectionId="gallery">
+                    <GallerySection />
+                  </DeferredSection>
 
-                  <BusShowcase onBookBus={handleSelectPackageCategory} />
+                  <DeferredSection minHeight={700}>
+                    <BusShowcase onBookBus={handleSelectPackageCategory} />
+                  </DeferredSection>
 
-                  <TrustAndProcess />
+                  <DeferredSection minHeight={600}>
+                    <TrustAndProcess />
+                  </DeferredSection>
 
-                  <TestimonialsAndFounder />
+                  <DeferredSection minHeight={800} sectionId="about">
+                    <TestimonialsAndFounder />
+                  </DeferredSection>
 
-                  <FaqSection />
+                  <DeferredSection minHeight={600}>
+                    <FaqSection />
+                  </DeferredSection>
 
-                  <ContactSection />
+                  <DeferredSection minHeight={700} sectionId="contact">
+                    <ContactSection />
+                  </DeferredSection>
 
-                  <TourCategoriesBand onNavigatePath={navigatePath} />
+                  <DeferredSection minHeight={600}>
+                    <TourCategoriesBand onNavigatePath={navigatePath} />
+                  </DeferredSection>
 
-                  <LocalGuidesBand onNavigatePath={navigatePath} />
+                  <DeferredSection minHeight={600}>
+                    <LocalGuidesBand onNavigatePath={navigatePath} />
+                  </DeferredSection>
                 </>
               )}
             </Suspense>
           </motion.div>
         </AnimatePresence>
 
-        <FinalCTAAndFooter
-          onPlanJourney={handleOpenPlanner}
-          onNavigate={scrollToSection}
-          onNavigatePath={navigatePath}
-        />
+        <DeferredSection minHeight={800}>
+          <FinalCTAAndFooter
+            onPlanJourney={handleOpenPlanner}
+            onNavigate={scrollToSection}
+            onNavigatePath={navigatePath}
+          />
+        </DeferredSection>
       </main>
 
       {/* Desktop Floating WhatsApp Button */}

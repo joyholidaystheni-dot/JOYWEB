@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { ResponsiveImage } from './ResponsiveImage';
 import { ArrowRight, Clock, MessageCircle, Sparkles } from 'lucide-react';
 import { buildWhatsAppUrl } from '../data/joyData';
 import { PACKAGE_CATEGORIES, TOUR_PACKAGES } from '../data/packagesData';
@@ -70,7 +71,7 @@ export function PackagesSection({
               <article className="group h-full rounded-[2rem] overflow-hidden bg-white border border-[#092A4C]/12 shadow-editorial hover:border-[#092A4C]/40 transition-all flex flex-col justify-between">
                 <div>
                   <div className="relative h-60 overflow-hidden bg-[#06172D]">
-                    <img
+                    <ResponsiveImage
                       src={pkg.image}
                       alt={`${pkg.title} — Joy Holidays`}
                       loading="lazy"

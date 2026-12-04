@@ -16,6 +16,10 @@ import { TOUR_PACKAGES } from '../src/data/packagesData.js';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DIST = resolve(__dirname, '../dist');
 const BASE_HTML = resolve(DIST, 'index.html');
+const MEDIA_MANIFEST = JSON.parse(
+  readFileSync(resolve(__dirname, '../src/data/mediaDimensions.generated.json'), 'utf8')
+);
+const HOME_LCP_IMAGE = '/media/gallery-6.jpg';
 
 if (!existsSync(BASE_HTML)) {
   console.error('❌  dist/index.html not found. Run `npm run build` first.');
@@ -23,6 +27,26 @@ if (!existsSync(BASE_HTML)) {
 }
 
 const baseHtml = readFileSync(BASE_HTML, 'utf8');
+
+function imagePreload(src, responsive = true) {
+  const image = MEDIA_MANIFEST[src];
+  if (!image) {
+    return `<link rel="preload" as="image" href="${src}" fetchpriority="high" />`;
+  }
+
+  const fallback =
+    image.variants.find((variant) => variant.width >= 800) ||
+    image.variants[image.variants.length - 1];
+  if (!responsive) {
+    return `<link rel="preload" as="image" href="${fallback.url}" fetchpriority="high" />`;
+  }
+
+  const srcSet = image.variants
+    .map((variant) => `${variant.url} ${variant.width}w`)
+    .join(', ');
+
+  return `<link rel="preload" as="image" href="${fallback.url}" imagesrcset="${srcSet}" imagesizes="100vw" fetchpriority="high" />`;
+}
 
 /** Escape special XML/HTML characters in meta content values */
 function esc(str) {
@@ -37,7 +61,14 @@ function esc(str) {
  * Inject per-route meta tags into the base HTML.
  * Replaces the static homepage title/description/OG/canonical with route-specific values.
  */
-function buildRouteHtml({ title, description, canonicalPath, image, imageAlt }) {
+function buildRouteHtml({
+  title,
+  description,
+  canonicalPath,
+  image,
+  imageAlt,
+  lcpImage = image || HOME_LCP_IMAGE,
+}) {
   const url = `${SITE_ORIGIN}${canonicalPath}`;
   const resolvedImage = image
     ? image.startsWith('http')
@@ -47,6 +78,7 @@ function buildRouteHtml({ title, description, canonicalPath, image, imageAlt }) 
   const alt = imageAlt || `${title} — JOY Holidays Theni`;
 
   let html = baseHtml;
+  html = html.replace('<!-- LCP_IMAGE_PRELOAD -->', lcpImage ? imagePreload(lcpImage) : '');
 
   // Title
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
@@ -124,6 +156,7 @@ const routes = [
     description:
       'Explore complete travel guides for Theni District, Cumbum, Kodaikanal, Vagamon, Munnar, Sabarimala, and school/family tours by Joy Holidays.',
     image: '/media/gallery-1.jpg',
+    lcpImage: null,
     imageAlt: 'Travel Guides — JOY Holidays Theni',
   },
 
@@ -145,10 +178,17 @@ for (const route of routes) {
     canonicalPath: route.path,
     image: route.image,
     imageAlt: route.imageAlt,
+    lcpImage: route.lcpImage,
   });
   writeRouteHtml(route.path, html);
   count++;
 }
+
+writeFileSync(
+  BASE_HTML,
+  baseHtml.replace('<!-- LCP_IMAGE_PRELOAD -->', imagePreload(HOME_LCP_IMAGE, false)),
+  'utf8'
+);
 
 console.log(`✅  Generated ${count} static route HTML files in dist/ for SEO meta injection.`);
 console.log(`    Social bots and non-JS crawlers will now receive correct meta tags per route.`);

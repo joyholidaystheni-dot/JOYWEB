@@ -1,4 +1,5 @@
 import React from 'react';
+import { ResponsiveImage } from './ResponsiveImage';
 import { ArrowRight, BookOpen, Compass, MapPin, MessageCircle } from 'lucide-react';
 import { BRAND, buildWhatsAppUrl } from '../data/joyData';
 import { CORE_SEO_PAGES, SEO_LANDING_PAGES, TRAVEL_GUIDES } from '../data/seoData';
@@ -55,7 +56,7 @@ export function LocalGuidesBand({ onNavigatePath }) {
                 className="group rounded-2xl overflow-hidden bg-[#EAF4FF]/45 hover:bg-[#06172D] border border-[#092A4C]/12 transition-all flex items-center gap-4 p-3.5"
               >
                 <div className="w-20 h-20 rounded-xl overflow-hidden bg-[#06172D] shrink-0">
-                  <img
+                  <ResponsiveImage
                     src={page.heroImage}
                     alt={page.heroImageAlt || `${page.h1} — JOY Holidays Theni`}
                     loading="lazy"
@@ -156,7 +157,7 @@ export function LocalGuidesBand({ onNavigatePath }) {
                 className="group rounded-2xl overflow-hidden bg-white border border-[#092A4C]/12 shadow-sm hover:shadow-editorial transition-all flex flex-col"
               >
                 <div className="h-32 overflow-hidden bg-[#06172D]">
-                  <img
+                  <ResponsiveImage
                     src={guide.image}
                     alt={`${guide.title} — JOY Holidays Theni`}
                     loading="lazy"

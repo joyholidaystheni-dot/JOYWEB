@@ -1,4 +1,5 @@
 import React from 'react';
+import { ResponsiveImage } from './ResponsiveImage';
 import { ArrowLeft, ArrowRight, BookOpen, Clock, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '../data/joyData';
 import { TRAVEL_GUIDES } from '../data/seoData';
@@ -43,7 +44,7 @@ export function TravelGuidesHub({ onNavigatePath }) {
             >
               <div>
                 <div className="relative h-52 overflow-hidden bg-[#06172D]">
-                  <img
+                  <ResponsiveImage
                     src={guide.image}
                     alt={`${guide.title} — Joy Holidays Theni`}
                     loading="lazy"
@@ -145,9 +146,12 @@ export function TravelGuideArticleView({ article, onNavigatePath }) {
         </header>
 
         <div className="rounded-3xl overflow-hidden border border-[#092A4C]/12 shadow-editorial aspect-[16/9]">
-          <img
+          <ResponsiveImage
             src={article.image}
             alt={`${article.title} — Joy Holidays Cumbum`}
+            loading="eager"
+            fetchPriority="high"
+            sizes="(max-width: 1024px) 100vw, 66vw"
             className="w-full h-full object-cover"
           />
         </div>

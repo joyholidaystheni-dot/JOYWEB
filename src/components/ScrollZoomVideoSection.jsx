@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { getOptimizedImageUrl, ResponsiveImage } from './ResponsiveImage';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Compass, Maximize2, Pause, Play, Volume2, VolumeX } from 'lucide-react';
@@ -132,7 +133,7 @@ export function ScrollZoomVideoSection({ onExploreMegamalai }) {
         className="relative w-full h-[58vh] sm:h-[82vh] lg:h-[95vh] overflow-hidden bg-[#06172D]"
       >
         {/* Soft Ambient Poster Backdrop (prevents harsh edge cropping on portrait reels) */}
-        <img
+        <ResponsiveImage
           src="/media/megamalai-trip.jpg"
           alt=""
           aria-hidden="true"
@@ -145,8 +146,8 @@ export function ScrollZoomVideoSection({ onExploreMegamalai }) {
           loop
           muted={isMuted}
           playsInline
-          preload="metadata"
-          poster="/media/megamalai-trip.jpg"
+          preload="none"
+          poster={getOptimizedImageUrl('/media/megamalai-trip.jpg', 800)}
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
           onClick={() => setModalOpen(true)}
@@ -160,7 +161,7 @@ export function ScrollZoomVideoSection({ onExploreMegamalai }) {
 
         {/* Subtle Branded Header (cleared safely below fixed floating Navbar) */}
         <div className="absolute top-20 sm:top-24 left-6 sm:left-12 z-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#06172D]/80 backdrop-blur-md border border-white/15">
-          <img
+          <ResponsiveImage
             src="/joy-logo.jpg"
             alt="JOY HOLIDAYS"
             className="w-5 h-5 rounded-full object-cover"

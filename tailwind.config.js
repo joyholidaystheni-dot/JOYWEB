@@ -17,10 +17,16 @@ export default {
         }
       },
       fontFamily: {
-        serif: ['Playfair Display', 'Georgia', 'serif'],
-        sans: ['Plus Jakarta Sans', 'DM Sans', 'Manrope', 'system-ui', 'sans-serif'],
-        display: ['Manrope', 'DM Sans', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-        dm: ['DM Sans', 'Plus Jakarta Sans', 'sans-serif'],
+        serif: ['Playfair Display', 'Playfair Display Fallback', 'Georgia', 'serif'],
+        sans: ['Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', 'system-ui', 'sans-serif'],
+        display: [
+          'Manrope',
+          'Manrope Fallback',
+          'Plus Jakarta Sans',
+          'Plus Jakarta Sans Fallback',
+          'system-ui',
+          'sans-serif',
+        ],
       },
       boxShadow: {
         editorial: '0 24px 60px -15px rgba(6, 23, 45, 0.14)',

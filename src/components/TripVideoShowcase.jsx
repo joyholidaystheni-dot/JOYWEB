@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { getOptimizedImageUrl, ResponsiveImage } from './ResponsiveImage';
 import { ArrowLeft, ArrowRight, Compass, Film, MapPin, Play } from 'lucide-react';
 import { CinematicVideoModal } from './BrandedVideoPlayer';
 
@@ -288,7 +289,7 @@ export function TripVideoShowcase() {
                     loop
                     playsInline
                     preload="none"
-                    poster={vid.poster}
+                    poster={getOptimizedImageUrl(vid.poster, 800)}
                     onLoadedMetadata={(e) => {
                       const dur = e.currentTarget.duration;
                       setDurations((prev) => ({ ...prev, [vid.id]: formatDuration(dur) }));
@@ -303,7 +304,7 @@ export function TripVideoShowcase() {
                   {/* Top Branded + Duration Labels */}
                   <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#06172D]/75 backdrop-blur-md border border-white/15 text-[10px] uppercase tracking-[0.18em] text-white font-bold">
-                      <img
+                      <ResponsiveImage
                         src="/joy-logo.jpg"
                         alt="JOY HOLIDAYS"
                         className="w-4 h-4 rounded-full object-cover"

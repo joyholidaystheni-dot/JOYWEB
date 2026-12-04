@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ResponsiveImage } from './ResponsiveImage';
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 
 export function ScrollProgressBar() {
@@ -52,9 +53,11 @@ export function LoadingCurtain({ onComplete }) {
         className="text-center px-6"
       >
         <div className="mb-4 flex justify-center">
-          <img
+          <ResponsiveImage
             src="/joy-logo.jpg"
             alt="JOY HOLIDAYS Theni Logo"
+            loading="eager"
+            sizes="96px"
             className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-[#FFC629]/70 shadow-2xl"
           />
         </div>
@@ -140,6 +143,7 @@ export function MagneticButton({
   strength = 0.22,
 }) {
   const ref = useRef(null);
+  const rectRef = useRef(null);
   const prefersReduced = useReducedMotion();
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [isFinePointer, setIsFinePointer] = useState(false);
@@ -154,16 +158,27 @@ export function MagneticButton({
 
   const handleMouseMove = (e) => {
     if (!isFinePointer || prefersReduced || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
+    const rect = rectRef.current;
+    if (!rect) return;
     const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
     const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
     setOffset({ x: dx, y: dy });
   };
 
-  const handleMouseLeave = () => setOffset({ x: 0, y: 0 });
+  const handleMouseEnter = () => {
+    if (isFinePointer && !prefersReduced && ref.current) {
+      rectRef.current = ref.current.getBoundingClientRect();
+    }
+  };
+
+  const handleMouseLeave = () => {
+    rectRef.current = null;
+    setOffset({ x: 0, y: 0 });
+  };
 
   const sharedProps = {
     ref,
+    onMouseEnter: handleMouseEnter,
     onMouseMove: handleMouseMove,
     onMouseLeave: handleMouseLeave,
     'aria-label': ariaLabel,
@@ -197,23 +212,35 @@ export function MagneticButton({
  */
 export function PerspectiveTiltCard({ children, className = '', maxTilt = 5 }) {
   const ref = useRef(null);
+  const rectRef = useRef(null);
   const prefersReduced = useReducedMotion();
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   const handleMove = (e) => {
     if (prefersReduced || !ref.current) return;
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const rect = ref.current.getBoundingClientRect();
+    const rect = rectRef.current;
+    if (!rect) return;
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
     setTilt({ rx: -py * maxTilt * 2, ry: px * maxTilt * 2 });
   };
 
-  const handleLeave = () => setTilt({ rx: 0, ry: 0 });
+  const handleEnter = () => {
+    if (!prefersReduced && ref.current) {
+      rectRef.current = ref.current.getBoundingClientRect();
+    }
+  };
+
+  const handleLeave = () => {
+    rectRef.current = null;
+    setTilt({ rx: 0, ry: 0 });
+  };
 
   return (
     <div
       ref={ref}
+      onMouseEnter={handleEnter}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       style={{
@@ -275,12 +302,6 @@ export function CustomCursor() {
       syncUnderCursor(e.target);
     };
 
-    const onScroll = () => {
-      if (pos.current.tx < 0 || pos.current.ty < 0) return;
-      const elUnder = document.elementFromPoint(pos.current.tx, pos.current.ty);
-      syncUnderCursor(elUnder);
-    };
-
     const tick = () => {
       pos.current.x += (pos.current.tx - pos.current.x) * 0.22;
       pos.current.y += (pos.current.ty - pos.current.y) * 0.22;
@@ -291,12 +312,10 @@ export function CustomCursor() {
     };
 
     window.addEventListener('mousemove', onMove, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
     rafId = requestAnimationFrame(tick);
 
     return () => {
       window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('scroll', onScroll);
       cancelAnimationFrame(rafId);
     };
   }, [prefersReduced]);

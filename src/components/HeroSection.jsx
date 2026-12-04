@@ -1,14 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { getOptimizedImageUrl, ResponsiveImage } from './ResponsiveImage';
 import { ArrowUpRight, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { DESTINATIONS } from '../data/joyData';
 import { MagneticButton } from './MotionPrimitives';
 
-gsap.registerPlugin(ScrollTrigger);
-
 const HERO_BG_VIDEOS = ['/media/hero-brand-bg.mp4', '/media/hero-brand-intro-2.mp4'];
+const HERO_BG_MOBILE_VIDEOS = [
+  '/media/mobile/hero-brand-bg-mobile-994a67667d21.mp4',
+  '/media/mobile/hero-brand-intro-mobile-162a8090891b.mp4',
+];
 const HERO_BG_POSTERS = ['/media/gallery-joy-bus-side.jpg', '/media/gallery-joy-bus-group.jpg'];
+const HERO_FILM_VIDEO = '/media/6082271872706160624.mp4';
+const HERO_FILM_MOBILE_VIDEO = '/media/mobile/joy-film-mobile-16924bed5195.mp4';
 
 export function HeroSection({
   onExploreDestinations,
@@ -18,74 +21,132 @@ export function HeroSection({
   const bgRef = useRef(null);
   const bgVideoRef = useRef(null);
   const videoRef = useRef(null);
+  const [isMobileViewport] = useState(() =>
+    window.matchMedia('(max-width: 767px)').matches
+  );
   const [bgIndex, setBgIndex] = useState(0);
   const [bgVideoReady, setBgVideoReady] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [shouldLoadBackgroundVideo, setShouldLoadBackgroundVideo] = useState(false);
+  const [heroFilmReady, setHeroFilmReady] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    if (navigator.connection?.saveData) return;
 
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.6 });
+    let timer;
+    const loadBackgroundVideo = () => {
+      const delay = window.matchMedia('(max-width: 767px)').matches ? 1200 : 3000;
+      timer = window.setTimeout(() => setShouldLoadBackgroundVideo(true), delay);
+    };
 
-      tl.fromTo(
-        bgRef.current,
-        { scale: 1.08, opacity: 0.45 },
-        { scale: 1, opacity: 1, duration: 1.5, ease: 'power3.out' },
-        0
-      )
-        .fromTo(
-          '.hero-eyebrow',
-          { y: 14, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out' },
-          0.15
-        )
-        .fromTo(
-          '.hero-word-anim',
-          { yPercent: 110, opacity: 0 },
-          { yPercent: 0, opacity: 1, stagger: 0.08, duration: 0.8, ease: 'power4.out' },
-          0.25
-        )
-        .fromTo(
-          '.hero-desc',
-          { y: 16, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' },
-          0.8
-        )
-        .fromTo(
-          '.hero-cta-btn',
-          { y: 18, opacity: 0 },
-          { y: 0, opacity: 1, stagger: 0.12, duration: 0.65, ease: 'power3.out' },
-          0.95
-        )
-        .fromTo(
-          '.hero-reel-card',
-          { y: 36, opacity: 0, rotate: 6 },
-          { y: 0, opacity: 1, rotate: 2.5, duration: 1, ease: 'power3.out' },
-          0.75
-        )
-        .fromTo(
-          '.hero-stack-card',
-          { x: -24, opacity: 0 },
-          { x: 0, opacity: 1, stagger: 0.14, duration: 0.7, ease: 'power3.out' },
-          1.1
-        );
+    if (document.readyState === 'complete') loadBackgroundVideo();
+    else window.addEventListener('load', loadBackgroundVideo, { once: true });
 
-      gsap.to(bgRef.current, {
-        yPercent: 14,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-    }, heroRef);
+    return () => {
+      window.removeEventListener('load', loadBackgroundVideo);
+      window.clearTimeout(timer);
+    };
+  }, []);
 
-    return () => ctx.revert();
+  useEffect(() => {
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.matchMedia('(max-width: 767px)').matches
+    ) {
+      return;
+    }
+
+    let cancelled = false;
+    let timer;
+    let idleId;
+    let animationContext;
+
+    const initializeAnimations = async () => {
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import('gsap'),
+        import('gsap/ScrollTrigger'),
+      ]);
+      if (cancelled) return;
+
+      gsap.registerPlugin(ScrollTrigger);
+      animationContext = gsap.context(() => {
+        const tl = gsap.timeline({ delay: 0.6 });
+
+        tl.fromTo(
+          bgRef.current,
+          { scale: 1.08, opacity: 0.45 },
+          { scale: 1, opacity: 1, duration: 1.5, ease: 'power3.out' },
+          0
+        )
+          .fromTo(
+            '.hero-eyebrow',
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out' },
+            0.15
+          )
+          .fromTo(
+            '.hero-word-anim',
+            { yPercent: 110, opacity: 0 },
+            { yPercent: 0, opacity: 1, stagger: 0.08, duration: 0.8, ease: 'power4.out' },
+            0.25
+          )
+          .fromTo(
+            '.hero-desc',
+            { y: 16, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' },
+            0.8
+          )
+          .fromTo(
+            '.hero-cta-btn',
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, stagger: 0.12, duration: 0.65, ease: 'power3.out' },
+            0.95
+          )
+          .fromTo(
+            '.hero-reel-card',
+            { y: 36, opacity: 0, rotate: 6 },
+            { y: 0, opacity: 1, rotate: 2.5, duration: 1, ease: 'power3.out' },
+            0.75
+          )
+          .fromTo(
+            '.hero-stack-card',
+            { x: -24, opacity: 0 },
+            { x: 0, opacity: 1, stagger: 0.14, duration: 0.7, ease: 'power3.out' },
+            1.1
+          );
+
+        gsap.to(bgRef.current, {
+          yPercent: 14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }, heroRef);
+    };
+
+    const scheduleAnimations = () => {
+      if ('requestIdleCallback' in window) {
+        idleId = window.requestIdleCallback(initializeAnimations, { timeout: 1500 });
+      } else {
+        timer = window.setTimeout(initializeAnimations, 800);
+      }
+    };
+
+    if (document.readyState === 'complete') scheduleAnimations();
+    else window.addEventListener('load', scheduleAnimations, { once: true });
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener('load', scheduleAnimations);
+      window.clearTimeout(timer);
+      if (idleId) window.cancelIdleCallback(idleId);
+      animationContext?.revert();
+    };
   }, []);
 
   useEffect(() => {
@@ -94,7 +155,7 @@ export function HeroSection({
     const bgVid = bgVideoRef.current;
     if (!el) return;
 
-    if (bgVid) {
+    if (bgVid && shouldLoadBackgroundVideo) {
       bgVid.defaultMuted = true;
       bgVid.muted = true;
       bgVid.playsInline = true;
@@ -109,7 +170,7 @@ export function HeroSection({
           if (bgVid && !bgVid.paused) bgVid.pause();
         } else {
           if (vid && isPlaying && vid.paused) vid.play().catch(() => { });
-          if (bgVid && bgVid.paused) {
+          if (bgVid && shouldLoadBackgroundVideo && bgVid.paused) {
             bgVid.muted = true;
             bgVid.play().catch(() => { });
           }
@@ -119,7 +180,7 @@ export function HeroSection({
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [isPlaying, bgIndex]);
+  }, [isPlaying, bgIndex, shouldLoadBackgroundVideo]);
 
   const togglePlay = () => {
     const vid = videoRef.current;
@@ -155,20 +216,22 @@ export function HeroSection({
     >
       {/* Full-Bleed Alternating 1st & 2nd Brand Intro Background Videos */}
       <div ref={bgRef} className="absolute inset-0 -z-0 overflow-hidden bg-[#06172D]">
-        <img
+        <ResponsiveImage
           src={HERO_BG_POSTERS[bgIndex]}
           alt=""
-          fetchpriority="high"
+          loading="eager"
+          fetchPriority="high"
+          sizes="100vw"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <video
           key={HERO_BG_VIDEOS[bgIndex]}
           ref={bgVideoRef}
-          autoPlay
+          autoPlay={shouldLoadBackgroundVideo}
           muted
           playsInline
-          preload="metadata"
-          poster={HERO_BG_POSTERS[bgIndex]}
+          preload="none"
+          poster={getOptimizedImageUrl(HERO_BG_POSTERS[bgIndex], 800)}
           onLoadedData={() => setBgVideoReady(true)}
           onPlaying={() => setBgVideoReady(true)}
           onWaiting={() => setBgVideoReady(false)}
@@ -184,7 +247,12 @@ export function HeroSection({
             bgVideoReady ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          <source src={HERO_BG_VIDEOS[bgIndex]} type="video/mp4" />
+          {shouldLoadBackgroundVideo && (
+            <source
+              src={isMobileViewport ? HERO_BG_MOBILE_VIDEOS[bgIndex] : HERO_BG_VIDEOS[bgIndex]}
+              type="video/mp4"
+            />
+          )}
         </video>
         <div className="absolute inset-0 bg-gradient-to-r from-[#06172D]/85 via-[#06172D]/45 to-[#06172D]/65" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#06172D] via-transparent to-[#06172D]/50" />
@@ -262,7 +330,7 @@ export function HeroSection({
                   style={{ transform: `translateX(${idx === 1 ? '14px' : '0px'})` }}
                   className="hero-stack-card group flex items-center gap-3 p-2.5 pr-5 rounded-2xl bg-[#06172D]/80 hover:bg-[#06172D] backdrop-blur-xl border border-white/15 hover:border-[#FFC629]/60 shadow-2xl text-left transition-all"
                 >
-                  <img
+                  <ResponsiveImage
                     src={dest.image}
                     alt={dest.name}
                     className="w-11 h-11 rounded-xl object-cover shrink-0"
@@ -281,16 +349,34 @@ export function HeroSection({
 
             {/* Tilted Vertical Reel Frame */}
             <div className="hero-reel-card relative w-[240px] sm:w-[290px] h-[350px] sm:h-[450px] rounded-[2rem] overflow-hidden border-2 border-white/25 shadow-[0_30px_80px_rgba(6,23,45,0.8)] bg-[#06172D]">
+              <ResponsiveImage
+                src="/media/gallery-6.jpg"
+                alt=""
+                loading="eager"
+                fetchPriority="high"
+                sizes="(max-width: 640px) 240px, 290px"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
               <video
                 ref={videoRef}
                 autoPlay
                 loop
                 muted={isMuted}
                 playsInline
-                poster="/media/gallery-6.jpg"
-                className="w-full h-full object-cover"
+                preload="none"
+                poster={getOptimizedImageUrl('/media/gallery-6.jpg', 800)}
+                width="720"
+                height="1280"
+                onPlay={() => setIsPlaying(true)}
+                onPlaying={() => setHeroFilmReady(true)}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
+                  heroFilmReady ? 'opacity-100' : 'opacity-0'
+                }`}
               >
-                <source src="/media/6082271872706160624.mp4" type="video/mp4" />
+                <source
+                  src={isMobileViewport ? HERO_FILM_MOBILE_VIDEO : HERO_FILM_VIDEO}
+                  type="video/mp4"
+                />
               </video>
 
               <div className="absolute inset-0 bg-gradient-to-t from-[#06172D]/85 via-transparent to-transparent pointer-events-none" />

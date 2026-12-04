@@ -11,6 +11,8 @@ node_modules
 dist
 dist-ssr
 *.local
+/public/media/optimized/
+/src/data/mediaDimensions.generated.json
 
 # All media files are tracked in git
 # Videos are served directly from the repository

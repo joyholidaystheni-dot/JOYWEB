@@ -151,6 +151,8 @@ export function ContactSection() {
                 title="JOY HOLIDAYS Cumbum Theni District Location Map"
                 src={BRAND.googleMapsEmbedUrl}
                 loading="lazy"
+                width="600"
+                height="288"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="w-full h-full border-0"
               />

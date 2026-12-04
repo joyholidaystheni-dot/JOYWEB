@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { getOptimizedImageUrl } from './ResponsiveImage';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
@@ -241,7 +242,8 @@ export function BusShowcase({ onBookBus }) {
             loop
             muted={isMuted}
             playsInline
-            poster={currentMode.poster}
+            preload="none"
+            poster={getOptimizedImageUrl(currentMode.poster, 800)}
             className="w-full h-full object-cover"
           >
             <source src={currentMode.videoSrc} type="video/mp4" />
@@ -330,7 +332,7 @@ export function BusShowcase({ onBookBus }) {
                   loop
                   playsInline
                   preload="none"
-                  poster={reel.poster}
+                  poster={getOptimizedImageUrl(reel.poster, 800)}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#06172D] via-[#06172D]/20 to-transparent pointer-events-none" />

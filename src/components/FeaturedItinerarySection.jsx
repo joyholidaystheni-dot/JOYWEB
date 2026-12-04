@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { ResponsiveImage } from './ResponsiveImage';
 import { ArrowRight, Calendar, Compass, MapPin, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '../data/joyData';
 import { MagneticButton } from './MotionPrimitives';
@@ -221,16 +222,20 @@ export function FeaturedItinerarySection({ onOpenPackage }) {
           <div className="lg:col-span-6">
             <div className="relative rounded-[1.75rem] overflow-hidden aspect-[4/3] bg-[#06172D] shadow-navy">
               <AnimatePresence mode="wait">
-                <motion.img
+                <motion.div
                   key={currentDay.image}
-                  src={currentDay.image}
-                  alt={`${currentDay.label} — ${currentDay.location}`}
                   initial={{ opacity: 0, scale: 1.06 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="w-full h-full object-cover"
-                />
+                  className="absolute inset-0"
+                >
+                  <ResponsiveImage
+                    src={currentDay.image}
+                    alt={`${currentDay.label} — ${currentDay.location}`}
+                    className="w-full h-full object-cover"
+                  />
+                </motion.div>
               </AnimatePresence>
               <div className="absolute inset-0 bg-gradient-to-t from-[#06172D]/80 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white">

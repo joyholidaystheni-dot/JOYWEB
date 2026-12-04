@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ResponsiveImage } from './ResponsiveImage';
 import {
   ArrowLeft,
   ArrowRight,
@@ -84,9 +85,12 @@ export function TourCategoryView({ category, onNavigatePath }) {
 
           <div className="lg:col-span-5">
             <div className="relative rounded-3xl overflow-hidden border border-[#092A4C]/15 aspect-[4/3] shadow-editorial bg-[#06172D]">
-              <img
+              <ResponsiveImage
                 src={category.image}
                 alt={`${category.name} organized by ${BRAND.name} in Theni & Cumbum`}
+                loading="eager"
+                fetchPriority="high"
+                sizes="(max-width: 1024px) 100vw, 42vw"
                 className="w-full h-full object-cover"
               />
             </div>

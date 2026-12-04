@@ -4,6 +4,7 @@ import { ChevronDown, Compass, MapPin, MessageCircle } from 'lucide-react';
 import { BRAND, DESTINATIONS, NAV_LINKS, buildWhatsAppUrl } from '../data/joyData';
 import { PACKAGE_CATEGORIES } from '../data/packagesData';
 import { MagneticButton } from './MotionPrimitives';
+import { ResponsiveImage } from './ResponsiveImage';
 
 export function Navbar({
   activeSection,
@@ -17,10 +18,15 @@ export function Navbar({
   const [openDropdown, setOpenDropdown] = useState(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const sentinel = document.getElementById('scroll-top-sentinel');
+    if (!sentinel) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setScrolled(!entry.isIntersecting),
+      { threshold: 0 }
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -58,13 +64,19 @@ export function Navbar({
               onClick={() => handleNavClick('home')}
               className="flex items-center gap-2.5 text-left group focus:outline-none pr-1"
             >
-              <motion.img
-                src="/joy-logo.jpg"
-                alt="JOY HOLIDAYS Theni Logo"
+              <motion.div
                 whileHover={{ rotate: 12, scale: 1.06 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border border-[#FFC629]/60 shadow"
-              />
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#FFC629]/60 shadow"
+              >
+                <ResponsiveImage
+                  src="/joy-logo.jpg"
+                  alt="JOY HOLIDAYS Theni Logo"
+                  loading="eager"
+                  sizes="36px"
+                  className="w-full h-full rounded-full object-cover"
+                />
+              </motion.div>
               <span className="font-display font-extrabold text-xs sm:text-sm tracking-[0.08em] text-white whitespace-nowrap">
                 JOY.HOLIDAYS
               </span>

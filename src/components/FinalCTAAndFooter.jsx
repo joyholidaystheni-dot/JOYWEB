@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { getOptimizedImageUrl, ResponsiveImage } from './ResponsiveImage';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
@@ -17,6 +18,7 @@ gsap.registerPlugin(ScrollTrigger);
 export function FinalCTAAndFooter({ onPlanJourney, onNavigate, onNavigatePath }) {
   const ctaRef = useRef(null);
   const videoRef = useRef(null);
+  const [ctaInView, setCtaInView] = useState(false);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,28 +66,23 @@ export function FinalCTAAndFooter({ onPlanJourney, onNavigate, onNavigatePath })
     vid.muted = true;
     vid.playsInline = true;
 
-    const tryPlay = () => {
-      if (!vid.paused) return;
-      vid.muted = true;
-      vid.play().catch(() => {});
-    };
-
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) tryPlay();
-        else if (!vid.paused) vid.pause();
+        setCtaInView(entry.isIntersecting);
+        if (!entry.isIntersecting && !vid.paused) vid.pause();
       },
       { threshold: 0.05 }
     );
     io.observe(el);
-    vid.addEventListener('canplay', tryPlay);
-    tryPlay();
 
     return () => {
       io.disconnect();
-      vid.removeEventListener('canplay', tryPlay);
     };
   }, []);
+
+  useEffect(() => {
+    if (ctaInView) videoRef.current?.play().catch(() => {});
+  }, [ctaInView]);
 
   return (
     <div className="relative bg-[#06172D] text-white">
@@ -96,15 +93,19 @@ export function FinalCTAAndFooter({ onPlanJourney, onNavigate, onNavigatePath })
         <div className="final-cta-bg absolute inset-0 -z-0 overflow-hidden bg-[#06172D]">
           <video
             ref={videoRef}
-            autoPlay
+            autoPlay={ctaInView}
             loop
             muted
             playsInline
-            preload="auto"
-            poster="/media/gallery-4.jpg"
+            preload="none"
+            poster={getOptimizedImageUrl('/media/gallery-4.jpg', 800)}
+            width="1280"
+            height="720"
             className="w-full h-full object-cover opacity-55"
           >
-            <source src="/media/6082271872706160624.mp4" type="video/mp4" />
+            {ctaInView && (
+              <source src="/media/6082271872706160624.mp4" type="video/mp4" />
+            )}
           </video>
           <div className="absolute inset-0 bg-gradient-to-b from-[#06172D]/80 via-[#092A4C]/55 to-[#06172D]" />
         </div>
@@ -152,7 +153,7 @@ export function FinalCTAAndFooter({ onPlanJourney, onNavigate, onNavigatePath })
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <img
+              <ResponsiveImage
                 src="/joy-logo.jpg"
                 alt="JOY HOLIDAYS Theni Logo"
                 className="w-12 h-12 rounded-full object-cover border border-[#FFC629]/60 shadow-lg"

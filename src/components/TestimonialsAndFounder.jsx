@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { getOptimizedImageUrl, ResponsiveImage } from './ResponsiveImage';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
@@ -222,7 +223,7 @@ export function TestimonialsAndFounder() {
                       src={rev.videoSrc}
                       playsInline
                       preload="none"
-                      poster={rev.poster}
+                      poster={getOptimizedImageUrl(rev.poster, 800)}
                       onEnded={() => setPlayingId(null)}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     />
@@ -280,7 +281,7 @@ export function TestimonialsAndFounder() {
         >
           <div className="lg:col-span-5 relative">
             <div className="owner-portrait-reveal relative rounded-[1.75rem] overflow-hidden border border-white/15 bg-[#092A4C] aspect-[4/5] shadow-2xl group">
-              <img
+              <ResponsiveImage
                 src={OWNER_PROFILE.portrait}
                 alt={`${OWNER_PROFILE.name} — Founder of Joy Holidays Cumbum`}
                 loading="lazy"
@@ -301,7 +302,7 @@ export function TestimonialsAndFounder() {
             </div>
 
             {/* Overlapping Circular Official Brand Seal */}
-            <img
+            <ResponsiveImage
               src="/joy-logo.jpg"
               alt="JOY HOLIDAYS Theni Official Emblem"
               className="hidden sm:block absolute -bottom-5 -right-5 w-24 h-24 rounded-full object-cover border-4 border-[#06172D] shadow-2xl"
@@ -363,7 +364,7 @@ export function TestimonialsAndFounder() {
         <div className="rounded-[2.25rem] bg-[#EAF4FF] text-[#10243B] border border-[#092A4C]/12 p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center shadow-editorial">
           <div className="lg:col-span-4 relative">
             <div className="relative rounded-[1.75rem] overflow-hidden border border-[#092A4C]/15 bg-[#06172D] aspect-[4/5] shadow-xl">
-              <img
+              <ResponsiveImage
                 src={MANAGING_DIRECTOR.portrait}
                 alt={`${MANAGING_DIRECTOR.name} — Managing Director of JOY Holidays Theni`}
                 loading="lazy"

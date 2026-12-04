@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { ResponsiveImage } from './ResponsiveImage';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Check, Sparkles } from 'lucide-react';
@@ -93,7 +94,7 @@ export function ServicesSection({ onSelectCategory }) {
               onClick={() => onSelectCategory?.(rail.cat)}
               className="snap-start shrink-0 w-[68vw] sm:w-56 p-3 rounded-2xl bg-white border border-[#092A4C]/12 hover:border-[#092A4C] shadow-sm text-left flex items-center gap-3 group transition-all"
             >
-              <img
+              <ResponsiveImage
                 src={rail.img}
                 alt={rail.label}
                 loading="lazy"
@@ -125,7 +126,7 @@ export function ServicesSection({ onSelectCategory }) {
                   className={`lg:col-span-6 ${imageFirst ? 'lg:order-1' : 'lg:order-2'}`}
                 >
                   <div className="split-service-mask relative rounded-[2rem] overflow-hidden shadow-editorial aspect-[16/11] bg-[#06172D] group">
-                    <img
+                    <ResponsiveImage
                       src={service.image}
                       alt={`${service.title} — Joy Holidays Cumbum`}
                       loading="lazy"

@@ -8,6 +8,7 @@ import { MagneticButton } from './MotionPrimitives';
 gsap.registerPlugin(ScrollTrigger);
 
 const HERO_BG_VIDEOS = ['/media/hero-brand-bg.mp4', '/media/hero-brand-intro-2.mp4'];
+const HERO_BG_POSTERS = ['/media/gallery-joy-bus-side.jpg', '/media/gallery-joy-bus-group.jpg'];
 
 export function HeroSection({
   onExploreDestinations,
@@ -18,6 +19,7 @@ export function HeroSection({
   const bgVideoRef = useRef(null);
   const videoRef = useRef(null);
   const [bgIndex, setBgIndex] = useState(0);
+  const [bgVideoReady, setBgVideoReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
 
@@ -96,7 +98,8 @@ export function HeroSection({
       bgVid.defaultMuted = true;
       bgVid.muted = true;
       bgVid.playsInline = true;
-      bgVid.play().catch(() => {});
+      if (bgVid.readyState >= 2) setBgVideoReady(true);
+      bgVid.play().then(() => setBgVideoReady(true)).catch(() => {});
     }
 
     const io = new IntersectionObserver(
@@ -152,6 +155,12 @@ export function HeroSection({
     >
       {/* Full-Bleed Alternating 1st & 2nd Brand Intro Background Videos */}
       <div ref={bgRef} className="absolute inset-0 -z-0 overflow-hidden bg-[#06172D]">
+        <img
+          src={HERO_BG_POSTERS[bgIndex]}
+          alt=""
+          fetchpriority="high"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
         <video
           key={HERO_BG_VIDEOS[bgIndex]}
           ref={bgVideoRef}
@@ -159,9 +168,21 @@ export function HeroSection({
           muted
           playsInline
           preload="metadata"
-          poster="/media/gallery-3.jpg"
-          onEnded={() => setBgIndex((prev) => (prev + 1) % HERO_BG_VIDEOS.length)}
-          className="w-full h-full object-cover object-center"
+          poster={HERO_BG_POSTERS[bgIndex]}
+          onLoadedData={() => setBgVideoReady(true)}
+          onPlaying={() => setBgVideoReady(true)}
+          onWaiting={() => setBgVideoReady(false)}
+          onEnded={() => {
+            setBgVideoReady(false);
+            setBgIndex((prev) => (prev + 1) % HERO_BG_VIDEOS.length);
+          }}
+          onError={() => {
+            setBgVideoReady(false);
+            setBgIndex((prev) => (prev + 1 < HERO_BG_VIDEOS.length ? prev + 1 : prev));
+          }}
+          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ${
+            bgVideoReady ? 'opacity-100' : 'opacity-0'
+          }`}
         >
           <source src={HERO_BG_VIDEOS[bgIndex]} type="video/mp4" />
         </video>

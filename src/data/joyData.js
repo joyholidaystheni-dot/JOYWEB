@@ -488,6 +488,22 @@ export const GALLERY_ITEMS = [
   { id: 'g15', type: 'image', category: 'College IV', src: '/media/goa-trip.jpg', title: 'Goa Group Memories', location: 'Goa, India', span: 'col-span-1 row-span-1' },
   { id: 'g16', type: 'image', category: 'Family Memories', src: '/media/family-trip.jpg', title: 'Family Trip in Joy', location: 'Kodaikanal & Theni', span: 'col-span-1 row-span-1' },
   { id: 'g17', type: 'image', category: 'Family Memories', src: '/media/adventure-trip.jpg', title: 'Mountain Trail Escape', location: 'Custom Hill Treks', span: 'col-span-1 row-span-1' },
+  { id: 'g18', type: 'image', category: 'Kerala Journeys', src: '/media/gallery-marayoor.jpg', title: 'A Stop in Marayoor', location: 'Marayoor, Kerala', span: 'col-span-1 row-span-1' },
+  { id: 'g19', type: 'image', category: 'Bus Journeys', src: '/media/gallery-joy-bus-side.jpg', title: 'The JOY Holidays Coach', location: 'Joy Holidays Fleet', span: 'col-span-2 row-span-1' },
+  { id: 'g20', type: 'image', category: 'Bus Journeys', src: '/media/gallery-joy-bus-hill-road.jpg', title: 'Rolling Through the Hills', location: 'Scenic South India', span: 'col-span-1 row-span-1' },
+  { id: 'g21', type: 'image', category: 'Bus Journeys', src: '/media/gallery-joy-bus-group.jpg', title: 'A Group Journey Together', location: 'Joy Holidays Trip', span: 'col-span-2 row-span-1' },
+  { id: 'g22', type: 'image', category: 'Bus Journeys', src: '/media/gallery-joy-bus-front.jpg', title: 'Ready for the Road', location: 'Joy Holidays Fleet', span: 'col-span-1 row-span-1' },
+  { id: 'g23', type: 'image', category: 'Bus Journeys', src: '/media/gallery-joy-bus-cliff.jpg', title: 'Coach Beneath the Cliffs', location: 'Scenic South India', span: 'col-span-1 row-span-2' },
+  { id: 'g24', type: 'image', category: 'Bus Journeys', src: '/media/gallery-joy-bus-neon-rear.jpg', title: 'JOY Vettaiyan by Night', location: 'Joy Holidays Fleet', span: 'col-span-1 row-span-1' },
+  { id: 'g25', type: 'image', category: 'Bus Journeys', src: '/media/gallery-joy-bus-side-hills.jpg', title: 'A Colourful Coach on Tour', location: 'Scenic South India', span: 'col-span-2 row-span-1' },
+  { id: 'g26', type: 'image', category: 'Bus Journeys', src: '/media/gallery-joy-bus-night-side.jpg', title: 'Neon Lights on the Road', location: 'Joy Holidays Fleet', span: 'col-span-1 row-span-2' },
+  { id: 'g27', type: 'image', category: 'Bus Journeys', src: '/media/gallery-joy-bus-night-front.jpg', title: 'JOY Coach After Dark', location: 'Joy Holidays Fleet', span: 'col-span-1 row-span-1' },
+  { id: 'g28', type: 'image', category: 'Bus Journeys', src: '/media/gallery-joy-bus-night-lights.jpg', title: 'A Night-time Light Show', location: 'Joy Holidays Fleet', span: 'col-span-1 row-span-1' },
+  { id: 'g29', type: 'video', category: 'Bus Journeys', src: '/media/joy-travel-reel-1.mp4', poster: '/media/gallery-joy-bus-side.jpg', title: 'JOY Holidays Trip Reel 1', location: 'South India Journey', span: 'col-span-1 row-span-1' },
+  { id: 'g30', type: 'video', category: 'Bus Journeys', src: '/media/joy-travel-reel-2.mp4', poster: '/media/gallery-joy-bus-hill-road.jpg', title: 'JOY Holidays Trip Reel 2', location: 'South India Journey', span: 'col-span-1 row-span-1' },
+  { id: 'g31', type: 'video', category: 'Bus Journeys', src: '/media/joy-travel-reel-3.mp4', poster: '/media/gallery-joy-bus-group.jpg', title: 'JOY Holidays Trip Reel 3', location: 'South India Journey', span: 'col-span-1 row-span-1' },
+  { id: 'g32', type: 'video', category: 'Bus Journeys', src: '/media/joy-travel-reel-4.mp4', poster: '/media/gallery-joy-bus-cliff.jpg', title: 'JOY Holidays Trip Reel 4', location: 'South India Journey', span: 'col-span-1 row-span-1' },
+  { id: 'g33', type: 'video', category: 'Bus Journeys', src: '/media/joy-travel-reel-5.mp4', poster: '/media/gallery-joy-bus-night-front.jpg', title: 'JOY Holidays Trip Reel 5', location: 'South India Journey', span: 'col-span-1 row-span-1' },
 ];
 
 // Section 11: Transport Categories (Available through Joy Holidays, zero fabricated fleet counts)

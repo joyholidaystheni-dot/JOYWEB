@@ -7,6 +7,7 @@ import {
   ArrowRight,
   MessageCircle,
   Pause,
+  Phone,
   Play,
   Quote,
   UserCheck,
@@ -343,11 +344,19 @@ export function TestimonialsAndFounder() {
               {OWNER_PROFILE.philosophy}
             </blockquote>
 
-            <div className="pt-3 flex flex-wrap items-center gap-4">
+            <div className="pt-3 flex flex-wrap items-center gap-3">
               <MagneticButton
-                href={buildWhatsAppUrl(
-                  `Hello ${OWNER_PROFILE.name} & ${BRAND.name} team! I would like to plan a trip from Cumbum/Theni.`
-                )}
+                href={`tel:${OWNER_PROFILE.phoneDisplay.replace(/\s+/g, '')}`}
+                className="px-6 py-3.5 rounded-full bg-[#FFC629] hover:bg-[#ffd35c] text-[#06172D] font-extrabold text-xs uppercase tracking-[0.14em] gap-2 shadow-xl"
+              >
+                <Phone className="w-4 h-4" />
+                <span>Call {OWNER_PROFILE.phoneDisplay}</span>
+              </MagneticButton>
+
+              <MagneticButton
+                href={`https://wa.me/${OWNER_PROFILE.whatsappNumber}?text=${encodeURIComponent(
+                  `Hello ${OWNER_PROFILE.name} & ${BRAND.name} team! I would like to plan a trip from Theni / Cumbum.`
+                )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-7 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs uppercase tracking-[0.16em] gap-2 shadow-xl"

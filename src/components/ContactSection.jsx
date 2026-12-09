@@ -92,12 +92,20 @@ export function ContactSection() {
                     <Phone className="w-3.5 h-3.5" />
                     <span>Click to Call</span>
                   </div>
-                  <a
-                    href={`tel:${BRAND.phoneDisplay.replace(/\s+/g, '')}`}
-                    className="font-bold text-[#06172D] hover:text-[#092A4C] underline"
-                  >
-                    {BRAND.phoneDisplay}
-                  </a>
+                  <div className="flex flex-col gap-0.5">
+                    <a
+                      href={`tel:${BRAND.phoneDisplay.replace(/\s+/g, '')}`}
+                      className="font-bold text-[#06172D] hover:text-[#092A4C] underline"
+                    >
+                      {BRAND.phoneDisplay}
+                    </a>
+                    <a
+                      href={`tel:${BRAND.secondaryPhoneDisplay.replace(/\s+/g, '')}`}
+                      className="font-bold text-[#06172D] hover:text-[#092A4C] underline"
+                    >
+                      {BRAND.secondaryPhoneDisplay}
+                    </a>
+                  </div>
                 </div>
 
                 <div className="space-y-1">

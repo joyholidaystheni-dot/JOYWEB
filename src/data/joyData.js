@@ -9,6 +9,8 @@ export const BRAND = {
   // Official Joy Holidays contact & social details
   whatsappNumber: '918526061799',
   phoneDisplay: '+91 85260 61799',
+  secondaryWhatsappNumber: '918526364398',
+  secondaryPhoneDisplay: '+91 85263 64398',
   email: 'joyholidaystheni@gmail.com',
   instagramHandle: '@joyholidaystheni',
   businessHours: 'Mon – Sun: 6:00 AM – 10:00 PM (24/7 Trip Support)',
@@ -637,6 +639,8 @@ export const OWNER_PROFILE = {
   name: 'John Clinton',
   editableNote: 'FOUNDER • JOY HOLIDAYS',
   designation: 'Founder • JOY Holidays, Theni',
+  phoneDisplay: '+91 85263 64398',
+  whatsappNumber: '918526364398',
   portrait: '/founder-suit.jpg',
   experienceHighlight: 'Hands-on Western Ghats & South India Tour Experience',
   intro:

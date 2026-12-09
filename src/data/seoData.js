@@ -441,22 +441,22 @@ export const CORE_SEO_PAGES = [
     path: '/contact',
     title: 'Contact JOY Holidays Theni | Tour Booking & Bus Rental Enquiry',
     metaDescription:
-      'Contact JOY Holidays in Theni, Tamil Nadu for tourist bus booking, tour packages, college IVs, school trips, and party buses. Call or WhatsApp +91 85260 61799.',
+      'Contact JOY Holidays in Theni, Tamil Nadu for tourist bus booking, tour packages, college IVs, school trips, and party buses. Call or WhatsApp +91 85260 61799 / +91 85263 64398.',
     h1: 'Contact JOY Holidays – Theni Travel & Bus Booking Desk',
     locationBadge: 'Theni, Tamil Nadu • Open 6 AM – 10 PM',
     heroImage: '/media/joy-holidays-theni-tourist-bus.jpg',
     heroImageAlt: 'Contact JOY Holidays in Theni Tamil Nadu for tour packages and bus rentals',
     intro:
-      'Ready to plan your family holiday, college IV, school excursion, or private bus charter? Connect directly with JOY Holidays by phone, WhatsApp (+91 85260 61799), email (joyholidaystheni@gmail.com), or use our quick Trip Planner below for a custom itinerary quotation.',
+      'Ready to plan your family holiday, college IV, school excursion, or private bus charter? Connect directly with JOY Holidays by phone or WhatsApp (+91 85260 61799 / +91 85263 64398), email (joyholidaystheni@gmail.com), or use our quick Trip Planner below for a custom itinerary quotation.',
     sections: [
       {
         heading: 'Direct Contact Channels',
         subheading: 'Phone, WhatsApp, Email & Verified Social Profile',
-        body: 'Call or message +91 85260 61799 (Mon–Sun, 6:00 AM to 10:00 PM), email joyholidaystheni@gmail.com, or follow trip updates on Instagram (@joyholidaystheni). Share your destination, passenger count, pickup town (Theni, Cumbum, Bodi, Periyakulam, Andipatti, or nearby), and travel dates for fast confirmation.',
+        body: 'Call or message +91 85260 61799 or +91 85263 64398 (Mon–Sun, 6:00 AM to 10:00 PM), email joyholidaystheni@gmail.com, or follow trip updates on Instagram (@joyholidaystheni). Share your destination, passenger count, pickup town (Theni, Cumbum, Bodi, Periyakulam, Andipatti, or nearby), and travel dates for fast confirmation.',
       },
     ],
     highlights: [
-      'Phone & WhatsApp: +91 85260 61799',
+      'Phone & WhatsApp: +91 85260 61799 / +91 85263 64398',
       'Email: joyholidaystheni@gmail.com',
       'Instagram: @joyholidaystheni (https://www.instagram.com/joyholidaystheni/)',
       'Service Coverage: Theni, Cumbum, Bodinayakanur, Periyakulam, Andipatti, Uthamapalayam, Chinnamanur & Madurai',

@@ -259,11 +259,19 @@ export function FinalCTAAndFooter({ onPlanJourney, onNavigate, onNavigatePath })
                 <MapPin className="w-4 h-4 text-[#FFC629] shrink-0 mt-0.5" />
                 <span>{BRAND.location}</span>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#FFC629] shrink-0" />
-                <a href={`tel:${BRAND.phoneDisplay.replace(/\s+/g, '')}`} className="hover:text-white">
-                  {BRAND.phoneDisplay}
-                </a>
+              <li className="flex items-start gap-2.5">
+                <Phone className="w-4 h-4 text-[#FFC629] shrink-0 mt-0.5" />
+                <div className="flex flex-col gap-1">
+                  <a href={`tel:${BRAND.phoneDisplay.replace(/\s+/g, '')}`} className="hover:text-white">
+                    {BRAND.phoneDisplay}
+                  </a>
+                  <a
+                    href={`tel:${BRAND.secondaryPhoneDisplay.replace(/\s+/g, '')}`}
+                    className="hover:text-white"
+                  >
+                    {BRAND.secondaryPhoneDisplay}
+                  </a>
+                </div>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#FFC629] shrink-0" />

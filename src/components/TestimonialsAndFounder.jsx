@@ -401,20 +401,6 @@ export function TestimonialsAndFounder() {
             <p className="text-sm sm:text-base text-[#10243B]/80 leading-relaxed max-w-2xl">
               {MANAGING_DIRECTOR.intro}
             </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <MagneticButton
-                href={buildWhatsAppUrl(
-                  `Hello ${MANAGING_DIRECTOR.name} & ${BRAND.name} team! I would like to enquire about tour packages or bus rental.`
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs uppercase tracking-[0.14em] gap-2 shadow-lg"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>Connect With Our Desk ↗</span>
-              </MagneticButton>
-            </div>
           </div>
         </div>
       </div>

@@ -648,8 +648,6 @@ export const OWNER_PROFILE = {
 export const MANAGING_DIRECTOR = {
   name: 'Jana',
   role: 'MANAGING DIRECTOR • JOY HOLIDAYS',
-  phoneDisplay: '+91 70107 19687',
-  whatsappNumber: '917010719687',
   portrait: '/jana-md.jpg',
   intro:
     'Overseeing day-to-day tour operations, group bookings, college IV schedules, and tourist coach coordination across Theni, Cumbum, and South India with prompt, customer-first support.',

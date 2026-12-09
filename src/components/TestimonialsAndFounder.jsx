@@ -7,7 +7,6 @@ import {
   ArrowRight,
   MessageCircle,
   Pause,
-  Phone,
   Play,
   Quote,
   UserCheck,
@@ -396,23 +395,15 @@ export function TestimonialsAndFounder() {
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <MagneticButton
-                href={`tel:${MANAGING_DIRECTOR.phoneDisplay.replace(/\s+/g, '')}`}
-                className="px-6 py-3.5 rounded-full bg-[#06172D] hover:bg-[#092A4C] text-[#FFC629] font-extrabold text-xs uppercase tracking-[0.14em] gap-2 shadow-lg"
-              >
-                <Phone className="w-4 h-4" />
-                <span>Call {MANAGING_DIRECTOR.phoneDisplay}</span>
-              </MagneticButton>
-
-              <MagneticButton
-                href={`https://wa.me/${MANAGING_DIRECTOR.whatsappNumber}?text=${encodeURIComponent(
-                  `Hello ${MANAGING_DIRECTOR.name} (${BRAND.name})! I would like to enquire about tour packages or bus rental.`
-                )}`}
+                href={buildWhatsAppUrl(
+                  `Hello ${MANAGING_DIRECTOR.name} & ${BRAND.name} team! I would like to enquire about tour packages or bus rental.`
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs uppercase tracking-[0.14em] gap-2 shadow-lg"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp Jana ↗</span>
+                <span>Connect With Our Desk ↗</span>
               </MagneticButton>
             </div>
           </div>
